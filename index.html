@@ -32,10 +32,10 @@
             <span class="label">代表项目</span>
             <em lang="en">projects</em>
           </a>
-          <a href="#principles" data-index="1">
+          <a href="#notes" data-index="1">
             <span class="num" aria-hidden="true">ii</span>
-            <span class="label">产品判断</span>
-            <em lang="en">principles</em>
+            <span class="label">学习与思考</span>
+            <em lang="en">notes</em>
           </a>
           <a href="#experiments" data-index="2">
             <span class="num" aria-hidden="true">iii</span>
@@ -236,70 +236,75 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER II: PRINCIPLES ==================== -->
-      <section id="principles" data-title="产品判断" data-en="principles">
+      <!-- ==================== CHAPTER II: NOTES (LEARNING & REFLECTION) ==================== -->
+      <section id="notes" data-title="学习与思考" data-en="notes">
         <div class="section-head">
-          <span class="section-num">ii · principles</span>
-          <h1 tabindex="-1">产品判断</h1>
-          <p class="lead">结合过去 10 年 B 端产品实操、一线 AI 访谈与跨界行业拆解，我把思考收束成两个最核心的问题。</p>
+          <span class="section-num">ii · notes</span>
+          <h1 tabindex="-1">学习与思考</h1>
+          <p class="lead">平时习惯在 Obsidian 里持续看一线团队的实战分享和访谈。这里挑了 3 篇最近对我启发最大的笔记，记录它们怎么影响我做产品。</p>
         </div>
 
         <div class="chapter-grid">
-          <aside class="side-toc" aria-label="产品判断目录">
-            <span class="toc-label">2 个核心问题</span>
-            <a href="#m1" class="toc-link active" data-target="m1"><em>01</em> AI 时代，什么最重要</a>
-            <a href="#m2" class="toc-link" data-target="m2"><em>02</em> AI 与传统产品的差异</a>
+          <aside class="side-toc" aria-label="学习与思考目录">
+            <span class="toc-label">3 篇笔记</span>
+            <a href="#n1" class="toc-link active" data-target="n1"><em>01</em> Manus 从 0 到 1</a>
+            <a href="#n2" class="toc-link" data-target="n2"><em>02</em> Go Direct 与分发</a>
+            <a href="#n3" class="toc-link" data-target="n3"><em>03</em> Taste 与 AI 协作</a>
           </aside>
 
           <div class="chapter-body">
-            <!-- MODULE 01 -->
-            <article class="module-card" id="m1">
+            <!-- NOTE 01 -->
+            <article class="module-card" id="n1">
               <div class="module-head">
                 <span class="module-idx">01</span>
-                <h2>AI 时代下，什么才是最重要的？</h2>
-              </div>
-              <p class="module-summary">AI 把“做出来”的成本打到接近零以后，稀缺的不再是实现本身，而是<strong>判断力、验收标准，以及接进真实业务的系统闭环</strong>。</p>
-              <div class="takeaway-list">
-                <div class="takeaway">
-                  <h3>判断“什么值得做”和“什么算好”（Taste）</h3>
-                  <p>代码和原型变便宜以后，产品工作的轻重倒过来了——实现不再贵，贵的是挑选（Curation）和取舍。Taste 不是视觉上的“好看”，而是在“什么都能做出来”的时候，依然能从真实生活和业务现场里看清：目标是什么、为谁做、哪些该砍掉。</p>
-                </div>
-                <div class="takeaway">
-                  <h3>把“好”翻译成具体的评测标准（Eval）</h3>
-                  <p>技术过剩时，能把模糊的“好用”写成可验收的 Rubric 和测试集，才决定产品上限。建第一批评测集最有效的方法，是把 Agent 当成一个真实岗位上的人来对标——像 Manus 用“招一个本科实习生会交给他什么活”攒出最早的 400 道题；在 B 端做排障和经营诊断，也是直接拿真实工单和售前会话做盲测与回归，先审金标再判模型。</p>
-                </div>
-                <div class="takeaway">
-                  <h3>接进专有业务的系统闭环，而不是单点 Prompt</h3>
-                  <p>就像美国 7-Eleven 抄不来日本模式，缺的不是三明治菜单，而是高密度出店、多频次配送和货架周转绑成的经营系统。单点 Prompt 和外壳界面很容易被抄走，真正抄不走的是模型与专有数据、业务流程、一线工作台和错例回流绑在一起的系统。</p>
+                <div>
+                  <div class="entry-meta">Manus 联合创始人张涛 · 北大创投课分享</div>
+                  <h2>从 Manus 的诞生，看 AI 产品的定位、架构与评测</h2>
                 </div>
               </div>
+              <ul class="key-points note-points">
+                <li><strong>敢砍沉没成本，不把新体验嫁接在旧基线上</strong>：团队花 7 个月做出完成度很高的 AI 浏览器，却在发布前夕主动砍掉——用户打开后只会拿 Chrome/Safari 的旧基线挑刺，小团队的精力会被耗在补齐传统功能上。</li>
+                <li><strong>人群与心智定位</strong>：当行业都在卷程序员 Coding 工具时，他们看到模型解锁的是面向非技术人群的通用能力，并死守 General Agent 的品牌心智（一旦被贴上垂直小工具标签，后面很难改回通用认知）。</li>
+                <li><strong>少写死 Workflow，面向 6 个月后的模型留自由度</strong>：坚持 <code>Less structure, more intelligence</code>，不为今天模型的短板把流程写死，把判断空间留给模型——下一代模型出来时才能吃满能力外溢红利（切到 Claude 3.7 当晚，Harness 一行没改就解开了剩余 20%–30% 难题）。</li>
+                <li><strong>把 Agent 当“真人岗位”建第一批评测集</strong>：立项时发朋友圈问“如果你招一个本科实习生，你会让他干啥”，攒出 400 道真实任务——把 Agent 当成岗位上的人来对标能力边界，非常具体。</li>
+                <li><strong>底子没变</strong>：不管是不是 AI 时代，产品经理的核心依然是发现问题、定义问题、解决问题，做技术进步与真实需求之间的桥。</li>
+              </ul>
+              <p class="result-bar"><strong>我的思考：</strong>落回 B 端业务时，我对 <code>Less structure</code> 会多留一层边界意识：在理解和规划上少写死临时补丁、把进化空间留给模型；但在事实核对与业务执行上，依然要把确定性交给代码。另外“招实习生”这套出题思路很好用——做排障 Agent 和经营诊断时，先想清楚它在对标一线哪个岗位的具体工作，评测集的边界和验收标准就清晰了。</p>
             </article>
 
-            <!-- MODULE 02 -->
-            <article class="module-card" id="m2">
+            <!-- NOTE 02 -->
+            <article class="module-card" id="n2">
               <div class="module-head">
                 <span class="module-idx">02</span>
-                <h2>AI 产品与传统互联网产品，核心差异到底在哪？</h2>
-              </div>
-              <p class="module-summary">先说底层结论：<strong>本质没有变，变的是底层的三个假设。</strong></p>
-              <div class="takeaway-list">
-                <div class="takeaway">
-                  <h3>不变的内核：依然是发现问题、定义问题、解决问题</h3>
-                  <p>Manus 联合创始人张涛在北大的分享里，讲过一个很有意思的例子：早年收到过一份写着“安卓产品经理”的简历，他很震惊——难道换成 iOS 就不会做产品了吗？放在 AI 时代同理，产品经理一辈子都在做同一件事：在技术进步与真实世界的需求之间搭那座桥（Bridge）。技术不会自动变成业务的效率，商业上也不会因为挂了 AI 的名号就可以不算成本账。看懂业务流程、算清投入产出、理解一线人怎么干活，依然是做产品的地基。</p>
-                </div>
-                <div class="takeaway">
-                  <h3>变化一 · 能力边界：从“相对静态”变成“每隔几个月就向外扩一圈”</h3>
-                  <p>传统互联网时代，底层技术相对稳定，产品经理的功夫花在围绕当下能力把流程做深、做细。AI 时代，底层模型一直在快速迭代。不能只给今天模型的短板打补丁，而要持续贴近前沿边界，面向 6 个月后的能力外溢留出结构弹性（<code>Less structure, more intelligence</code>），否则昨天写死的流程今天就会变成限制上限的包袱。</p>
-                </div>
-                <div class="takeaway">
-                  <h3>变化二 · 系统特性：从“确定性交付”变成“管理概率与涌现”</h3>
-                  <p>传统软件是按规则写死逻辑，需求即产出；AI 产品面对的是“过程可控、但产出带概率和涌现”的智能。产品经理的工作不再止步于写清 Spec 和验功能，而要在不确定性里定义“什么算好”，同时把这种智能包装成普通用户低门槛就能理解、敢信任的形态。</p>
-                </div>
-                <div class="takeaway">
-                  <h3>变化三 · 稀缺资源：从“实现最贵”变成“判断与取舍最贵”</h3>
-                  <p>过去研发和实现成本高，产品流程的重心是先靠长文档把风险排掉再开发；现在 AI 把做出原型和代码的成本大幅压低，“做出来”不再稀缺，稀缺的是定义方向、挑选好方案，以及用真实反馈做验证的能力。</p>
+                <div>
+                  <div class="entry-meta">Lulu Cheng Meservey 访谈 · Anduril / Shopify / Cognition 传播顾问</div>
+                  <h2>Go Direct：别绕弯子刷曝光，直接找到能影响目标的那批人</h2>
                 </div>
               </div>
+              <ul class="key-points note-points">
+                <li><strong>传统传播路径的荒谬</strong>：公司 → PR → 记者 → 编辑 → 媒体 → 50 万读者 → 祈祷里面正好有你真正想影响的 200 人。</li>
+                <li><strong>Go Direct 的分析方式</strong>：先想清楚业务目标是什么，再倒推真正能左右结果的那一小批关键人群是谁，直接走到他们面前展示产品、讲清楚故事（就像 Anduril 不绕道讨好科技媒体，而是直接走进真正使用国防技术的一线人员面前演示）。</li>
+                <li><strong>传播的本质是建立信念</strong>：做大家已经熟悉的东西靠买流量，但做新东西靠的是 Belief Formation——让第一批相信的人先加入，再滚成势能。这也解释了为什么 Manus 早期由产品和科学家亲自下场拍一条 15 美元的视频，反而比外包公关更有穿透力。</li>
+              </ul>
+              <p class="result-bar"><strong>我的思考：</strong>以前做 B 端容易陷入“把功能做完就等业务用起来”的惯性，看完 Go Direct 才意识到，无论是推新产品、拿跨团队资源，还是做个人求职表达，核心都是先找到真正做决定的人，用对方听得懂的方式把价值直接讲透——与其泛泛铺曝光，不如把关键那批人打穿。</p>
+            </article>
+
+            <!-- NOTE 03 -->
+            <article class="module-card" id="n3">
+              <div class="module-head">
+                <span class="module-idx">03</span>
+                <div>
+                  <div class="entry-meta">张咋啦（Zara Zhang）· 非设计师如何与 AI 沟通设计</div>
+                  <h2>治“AI 味”不是学设计术语，而是给对四样输入</h2>
+                </div>
+              </div>
+              <ul class="key-points note-points">
+                <li>对着 AI 说“高级一点、干净一点”，模型听不懂这些形容词，只能退回到最常见的通用模板风。</li>
+                <li><strong>Reference（参考样本）</strong>：贴一两张方向一致的参考图，让模型直接看见目标；</li>
+                <li><strong>要什么 / 不要什么</strong>：明确写清保留哪一点、丢掉哪一点，这一步最值钱；</li>
+                <li><strong>Context（上下文）与 Assets（真实素材）</strong>：交代清楚用在哪、给谁看、什么语气，并放入真实素材——素材越真实，模型越没空间瞎编成套路模板。</li>
+              </ul>
+              <p class="result-bar"><strong>我的思考：</strong>“AI 味”本质上不是模型审美差，而是人自己还没想清楚“要什么、不要什么”。这四样输入不只用来做设计，写需求、调 Agent 提示词，甚至打磨这页个人主页，本质都是同一件事：先把自己的判断力说具体，再交给 AI 执行。</p>
             </article>
           </div>
         </div>
@@ -408,7 +413,7 @@
 
       <nav class="reader-foot" aria-label="章节切换">
         <a href="#" class="foot-back">← 返回封面</a>
-        <a href="#principles" id="next-chapter" class="foot-next">继续阅读 →</a>
+        <a href="#notes" id="next-chapter" class="foot-next">继续阅读 →</a>
       </nav>
     </main>
   </div>

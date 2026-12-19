@@ -581,9 +581,15 @@ html, body {
 /* ==================== PRINCIPLES MODULE CARDS ==================== */
 .module-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
-  margin-bottom: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed rgba(16, 33, 194, 0.18);
+}
+
+.note-points {
+  margin-bottom: 4px;
 }
 
 .module-summary {
