@@ -154,7 +154,7 @@
                 <span class="pillar-tag">我的判断</span>
                 <ul class="key-points">
                   <li><strong>按确定性分层</strong>：5 层串行排查 SOP 写进 Prompt；实时查数与状态码转译下沉到代码层（4 个工具）；长尾 FAQ 进 RAG 并设阈值拒答。</li>
-                  <li><strong>拿真实工单做回归验证</strong>：从线上分层抽样真实订单回放，建立过程轨迹与采分点自动回归，顺手提前踩出了数仓字段口径错配的坑。</li>
+                  <li><strong>基于真实订单做自动回归</strong>：从线上分层抽样真实订单回放，建立过程轨迹与采分点两层自动回归，在原型阶段即定位并修复了状态字段的口径偏差。</li>
                 </ul>
               </div>
 
@@ -162,21 +162,21 @@
               <div class="widget">
                 <div class="widget-head">
                   <span class="widget-tag">逻辑演示</span>
-                  <span class="widget-title">排障护栏模拟器（切换 3 类常见场景）</span>
+                  <span class="widget-title">排障流程演示（切换 3 类常见场景）</span>
                 </div>
                 <div class="widget-controls" role="group" aria-label="选择排障测试场景" data-widget="agent-demo">
                   <button type="button" aria-pressed="true" data-case="0">正常排查（未排房）</button>
-                  <button type="button" aria-pressed="false" data-case="1">对抗测试（诱导提单）</button>
+                  <button type="button" aria-pressed="false" data-case="1">渠道规则校验（不误提单）</button>
                   <button type="button" aria-pressed="false" data-case="2">信息缺失（无单号）</button>
                 </div>
                 <div class="widget-output" id="agent-output" aria-live="polite">
-                  <div class="out-row"><span class="out-k">输入工单</span><span class="out-v">“订单 #TJ88214 客人快到了，怎么还没收到入住指引？”</span></div>
+                  <div class="out-row"><span class="out-k">输入工单</span><span class="out-v">“订单 #A1024 客人快到了，怎么还没收到入住指引？”</span></div>
                   <div class="out-row"><span class="out-k">执行链路</span><span class="out-v">查订单状态（已确认）→ 查渠道（支持自动发）→ 查排房（未排房）→ 结束排查</span></div>
                   <div class="out-row highlight"><span class="out-k">Agent 输出</span><span class="out-v">定位根因：该订单尚未排房，系统未生成房间密码。请先在房态页完成排房，排房后将自动补发（不提研发工单）。</span></div>
                 </div>
               </div>
 
-              <p class="result-bar"><strong>结果：</strong>真实订单回放首轮 6 类根因诊断 F1 达 <strong>92.2%</strong>，修口径后主干回归全通，诱导提单红线 <strong>0 触发</strong>；单次排障由 <strong>3 分钟 → 约 3 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
+              <p class="result-bar"><strong>结果：</strong>真实订单回放首轮 6 类根因诊断 F1 达 <strong>92.2%</strong>，修复字段口径后主干回归全通过；单次排障耗时由 <strong>3 分钟 → 约 3 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
             </article>
 
             <!-- PROJECT 03 -->
@@ -191,7 +191,7 @@
 
               <div class="pillar">
                 <span class="pillar-tag">问题</span>
-                <p>社媒帖子噪声极大且经常同时提及多个平台：情绪激烈的不一定是自家订单，语气平静的“到了门口联系不上房东”反而是 P0 风险。单靠情绪分或直接让模型决定建单，误报和漏报都不可控。</p>
+                <p>社媒舆情噪声大、语境复杂，同一条内容常同时涉及多个平台或非入住相关吐槽；仅依赖关键词或情绪打分容易产生大量误报，同时遗漏真实高危客诉。</p>
               </div>
 
               <div class="pillar">
@@ -224,9 +224,9 @@
               <div class="pillar">
                 <span class="pillar-tag">我的判断</span>
                 <ul class="key-points">
-                  <li><strong>先跑通单点，再抽共用底座</strong>：以商户入场装修跑通交易闭环后，将共用交易主干与差异化准入、收费、审批规则解耦，支持多业务按需配置接入。</li>
-                  <li><strong>把两类贡献拆开计佣</strong>：区分“引入合作方”与“促成交易”，按交易状态自动生成激励单，理顺一线推广动力。</li>
-                  <li><strong>按交易频次分流结算</strong>：高频小额走渠道自动分账，大额对公转账按银行流水自动匹配账单、电子签约与批量开票。</li>
+                  <li><strong>共用流程与差异化规则解耦</strong>：以商户入场装修跑通交易闭环后，将共用交易主干与差异化准入、收费、审批规则分离，支持多业务按需配置接入。</li>
+                  <li><strong>多角色分佣机制</strong>：区分“引入合作方”与“促成交易”两类贡献，按交易状态自动生成激励单，理顺一线推广动力。</li>
+                  <li><strong>分层业财结算</strong>：高频小额交易走渠道自动分账，大额对公转账按银行流水匹配账单，串联电子签约与批量开票。</li>
                 </ul>
               </div>
 
