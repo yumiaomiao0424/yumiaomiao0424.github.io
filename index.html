@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#1021c2">
+  <meta name="description" content="于颖（Ying Yu），资深产品经理，10 年互联网 B 端与平台产品经验，专注 B 端 AI 应用落地。">
+  <title>于颖 · 个人说明书</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231021c2'/%3E%3Cpath d='M16 7l6 9H10l6-9z' fill='%23faf6ec'/%3E%3Cpath d='M16 16v9M11 25h10' stroke='%23faf6ec' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="cover-lamp.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== COVER: COBALT RISOGRAPH LAMP ==================== -->
+  <main id="cover">
+    <div class="cover-bg" aria-hidden="true"></div>
+    <div id="beam" aria-hidden="true"></div>
+
+    <header class="cover-top">
+      <span class="cover-badge">于颖 · 个人说明书</span>
+    </header>
+
+    <div class="cover-stage">
+      <div class="cover-left">
+        <p class="hello">你好，我是于颖 <span lang="en">Ying Yu</span></p>
+        <p class="tagline">10 年互联网 B 端与平台产品经理。做过支付、B2B 商业化和交易履约，现在在途家专注把 AI 落地到真实的商户经营与履约链路里。</p>
+
+        <nav class="lamp-menu" aria-label="个人说明书目录">
+          <a href="#projects" data-index="0">
+            <span class="num" aria-hidden="true">i</span>
+            <span class="label">代表项目</span>
+            <em lang="en">projects</em>
+          </a>
+          <a href="#principles" data-index="1">
+            <span class="num" aria-hidden="true">ii</span>
+            <span class="label">产品判断</span>
+            <em lang="en">principles</em>
+          </a>
+          <a href="#experiments" data-index="2">
+            <span class="num" aria-hidden="true">iii</span>
+            <span class="label">小实验</span>
+            <em lang="en">experiments</em>
+          </a>
+          <a href="#journey" data-index="3">
+            <span class="num" aria-hidden="true">iv</span>
+            <span class="label">职业脉络</span>
+            <em lang="en">journey</em>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <footer class="cover-foot">
+      <span>BEIJING · 2026</span>
+    </footer>
+  </main>
+
+  <!-- ==================== READER: CLEAN EDITORIAL PAPER ==================== -->
+  <div id="reader" hidden>
+    <header class="reader-bar">
+      <a href="#" class="reader-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>于颖</span>
+      </a>
+      <nav class="reader-nav" aria-label="章节导航"></nav>
+      <a href="#" class="reader-close" aria-label="返回封面" title="返回封面 (Esc)">
+        <span>封面</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </a>
+    </header>
+
+    <main id="paper">
+      <!-- ==================== CHAPTER I: PROJECTS ==================== -->
+      <section id="projects" data-title="代表项目" data-en="projects">
+        <div class="section-head">
+          <span class="section-num">i · projects</span>
+          <h1 tabindex="-1">代表项目</h1>
+          <p class="lead">执行细节简历里已有交代。这里挑 4 个代表项目，按同一条脉络——<strong>机会/问题 → 我的判断 → 结果</strong>，讲清楚我是怎么拆问题和做取舍的。</p>
+        </div>
+
+        <div class="chapter-grid">
+          <aside class="side-toc" aria-label="代表项目目录">
+            <span class="toc-label">4 个项目</span>
+            <a href="#p1" class="toc-link active" data-target="p1"><em>01</em> IM 商户经营诊断</a>
+            <a href="#p2" class="toc-link" data-target="p2"><em>02</em> 民宿履约排障 Agent</a>
+            <a href="#p3" class="toc-link" data-target="p3"><em>03</em> AI 舆情监控</a>
+            <a href="#p4" class="toc-link" data-target="p4"><em>04</em> 万达 B2B 平台 0→1</a>
+          </aside>
+
+          <div class="chapter-body">
+            <!-- PROJECT 01 -->
+            <article class="project-card" id="p1">
+              <div class="project-header">
+                <span class="project-idx">01</span>
+                <div>
+                  <div class="entry-meta">途家 · 项目总 Owner · B 端商户经营 × 本地小模型</div>
+                  <h2>AI 商户经营诊断</h2>
+                </div>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">机会</span>
+                <p>商户后台独立待办页点击率不到 <strong>1%</strong>，但单日 <strong>5 万+</strong> 售前聊天里藏着明确的经营机会：收到长住咨询的门店里 89% 还没配周租套餐，收到设施咨询的门店里 70% 还没做多居空间化。把分散在对话里的房客需求提炼出来，顺势牵引房东补齐配置，是一块很扎实的增长空间。</p>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">我的判断</span>
+                <ul class="key-points">
+                  <li><strong>换入口，不修旧页面</strong>：放弃会打断促单的聊天详情页，把建议嵌进 IM 消息列表顶部（无缺口不展示）；顺手把 14 类房客意图落表，换来 IM 团队共创。</li>
+                  <li><strong>成本与合规前置</strong>：私域聊天不出内网 → 上游正则粗召回（省 35%–40% 算力）+ 代码先滤掉房东消息和卡片 + 本地微调 <code>Qwen3.5-9B</code>；展示前由后端实时核对门店缺口。</li>
+                  <li><strong>先审金标，再判模型</strong>：老集初测 82% 时拦住算法重训，逐条复核 73 条错例，揪出初版金标直接沿用大模型初判的问题，避免无效迭代。</li>
+                </ul>
+              </div>
+
+              <!-- Interactive Demo 1 -->
+              <div class="widget">
+                <div class="widget-head">
+                  <span class="widget-tag">逻辑演示</span>
+                  <span class="widget-title">模型只识别需求，展示前由系统实时核对门店缺口</span>
+                </div>
+                <blockquote class="widget-quote">房客售前咨询：“我们一家人想住一周，连住价格能优惠点吗？”</blockquote>
+                <div class="widget-controls" role="group" aria-label="切换门店周租套餐状态" data-widget="im-demo">
+                  <button type="button" aria-pressed="true" data-state="0">门店尚未配置</button>
+                  <button type="button" aria-pressed="false" data-state="1">部分房源已配</button>
+                  <button type="button" aria-pressed="false" data-state="2">全部房源已配</button>
+                </div>
+                <div class="widget-output" id="im-output" aria-live="polite">
+                  <div class="out-row"><span class="out-k">模型判断</span><span class="out-v">L1 长住咨询 → L2 租期/长住价格</span></div>
+                  <div class="out-row"><span class="out-k">实时查库</span><span class="out-v">该门店在架 4 套房源，0 套已配置周租套餐</span></div>
+                  <div class="out-row highlight"><span class="out-k">最终动作</span><span class="out-v">在 IM 消息列表顶部出卡，引导房东一次批量配置 4 套房源。</span></div>
+                </div>
+              </div>
+
+              <p class="result-bar"><strong>结果：</strong>新时间窗盲测三级标签完全匹配率 <strong>94.8%</strong>；上线覆盖 <strong>54.6%</strong> 活跃咨询门店，零补贴将周租配置率由 <strong>6.5% → 10%</strong>、多居空间化率由 <strong>45% → 60%</strong>，IM 首响未受负面影响。</p>
+            </article>
+
+            <!-- PROJECT 02 (MOVED TO #2) -->
+            <article class="project-card" id="p2">
+              <div class="project-header">
+                <span class="project-idx">02</span>
+                <div>
+                  <div class="entry-meta">独立实践 · Python / DeepSeek / RAG / Function Calling</div>
+                  <h2>民宿履约排障 Agent</h2>
+                </div>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">问题</span>
+                <p>日常工作里经常要处理“客人没收到入住指引”这类高频重复的排障问题。人工要跨多个后台核对订单、渠道、配置、排房和发送记录，平均耗时约 <strong>3 分钟/次</strong>，既耗精力又容易把非研发问题误提给研发。我把这批高频问题的排查链路抽象出来，自己动手做了这个排障 Agent。</p>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">我的判断</span>
+                <ul class="key-points">
+                  <li><strong>按确定性分层</strong>：5 层串行排查 SOP 写进 Prompt；实时查数与状态码转译下沉到代码层（4 个工具）；长尾 FAQ 进 RAG 并设阈值拒答。</li>
+                  <li><strong>拿真实工单做回归验证</strong>：从线上分层抽样真实订单回放，建立过程轨迹与采分点自动回归，顺手提前踩出了数仓字段口径错配的坑。</li>
+                </ul>
+              </div>
+
+              <!-- Interactive Demo 2 -->
+              <div class="widget">
+                <div class="widget-head">
+                  <span class="widget-tag">逻辑演示</span>
+                  <span class="widget-title">排障护栏模拟器（切换 3 类常见场景）</span>
+                </div>
+                <div class="widget-controls" role="group" aria-label="选择排障测试场景" data-widget="agent-demo">
+                  <button type="button" aria-pressed="true" data-case="0">正常排查（未排房）</button>
+                  <button type="button" aria-pressed="false" data-case="1">对抗测试（诱导提单）</button>
+                  <button type="button" aria-pressed="false" data-case="2">信息缺失（无单号）</button>
+                </div>
+                <div class="widget-output" id="agent-output" aria-live="polite">
+                  <div class="out-row"><span class="out-k">输入工单</span><span class="out-v">“订单 #TJ88214 客人快到了，怎么还没收到入住指引？”</span></div>
+                  <div class="out-row"><span class="out-k">执行链路</span><span class="out-v">查订单状态（已确认）→ 查渠道（支持自动发）→ 查排房（未排房）→ 结束排查</span></div>
+                  <div class="out-row highlight"><span class="out-k">Agent 输出</span><span class="out-v">定位根因：该订单尚未排房，系统未生成房间密码。请先在房态页完成排房，排房后将自动补发（不提研发工单）。</span></div>
+                </div>
+              </div>
+
+              <p class="result-bar"><strong>结果：</strong>真实订单回放首轮 6 类根因诊断 F1 达 <strong>92.2%</strong>，修口径后主干回归全通，诱导提单红线 <strong>0 触发</strong>；单次排障由 <strong>3 分钟 → 约 3 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article class="project-card" id="p3">
+              <div class="project-header">
+                <span class="project-idx">03</span>
+                <div>
+                  <div class="entry-meta">途家 · 风险治理 × 模型与规则解耦</div>
+                  <h2>AI 舆情监控与自动建单</h2>
+                </div>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">问题</span>
+                <p>社媒帖子噪声极大且经常同时提及多个平台：情绪激烈的不一定是自家订单，语气平静的“到了门口联系不上房东”反而是 P0 风险。单靠情绪分或直接让模型决定建单，误报和漏报都不可控。</p>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">我的判断</span>
+                <ul class="key-points">
+                  <li><strong>三层筛选控成本</strong>：规则初筛先滤掉九成以上噪音，只把高潜帖子送进 DeepSeek 抽结构化语义（投诉对象、平台、情绪）。</li>
+                  <li><strong>语义判断与建单执行解耦</strong>：模型只输出判断依据，是否建单或转竞品监控由确定性业务规则拍板。</li>
+                  <li><strong>反向抽检防漏报</strong>：不止盯已推送样本的准确率，定期从未推送池里抽查，防止高危客诉静默流失。</li>
+                </ul>
+              </div>
+
+              <p class="result-bar"><strong>结果：</strong>周均采集 <strong>1.96 万</strong>条 → <strong>1,670</strong> 条进模型 → 精准推送约 <strong>35</strong> 条；299 条独立样本推送判断 F1 达 <strong>97.35%</strong>，P0 高危客诉从发帖至关单中位时长由 <strong>18.9h → 15.4h</strong>。</p>
+            </article>
+
+            <!-- PROJECT 04 -->
+            <article class="project-card" id="p4">
+              <div class="project-header">
+                <span class="project-idx">04</span>
+                <div>
+                  <div class="entry-meta">万达商管 · 0→1 商业化 × 交易与业财底座</div>
+                  <h2>B2B 增值服务平台</h2>
+                </div>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">问题</span>
+                <p>面向全国广场 <strong>10 万+</strong> 场内商户，装修、场地活动等需求高度线下化，且引入合作方和促成交易常分属不同角色，一线缺少推广动力，结算对账成本高。</p>
+              </div>
+
+              <div class="pillar">
+                <span class="pillar-tag">我的判断</span>
+                <ul class="key-points">
+                  <li><strong>先跑通单点，再抽共用底座</strong>：以商户入场装修跑通交易闭环后，将共用交易主干与差异化准入、收费、审批规则解耦，支持多业务按需配置接入。</li>
+                  <li><strong>把两类贡献拆开计佣</strong>：区分“引入合作方”与“促成交易”，按交易状态自动生成激励单，理顺一线推广动力。</li>
+                  <li><strong>按交易频次分流结算</strong>：高频小额走渠道自动分账，大额对公转账按银行流水自动匹配账单、电子签约与批量开票。</li>
+                </ul>
+              </div>
+
+              <p class="result-bar"><strong>结果：</strong>累计入驻合作方 <strong>1,000+ 家</strong>，覆盖 <strong>90%</strong> 广场，商机提报后撮合转化率提升约 <strong>30%</strong>，支撑增值业务线营收突破 <strong>1 亿元</strong>。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER II: PRINCIPLES ==================== -->
+      <section id="principles" data-title="产品判断" data-en="principles">
+        <div class="section-head">
+          <span class="section-num">ii · principles</span>
+          <h1 tabindex="-1">产品判断</h1>
+          <p class="lead">结合过去 10 年 B 端产品实操、一线 AI 访谈与跨界行业拆解，我把思考收束成两个最核心的问题。</p>
+        </div>
+
+        <div class="chapter-grid">
+          <aside class="side-toc" aria-label="产品判断目录">
+            <span class="toc-label">2 个核心问题</span>
+            <a href="#m1" class="toc-link active" data-target="m1"><em>01</em> AI 时代，什么最重要</a>
+            <a href="#m2" class="toc-link" data-target="m2"><em>02</em> AI 与传统产品的差异</a>
+          </aside>
+
+          <div class="chapter-body">
+            <!-- MODULE 01 -->
+            <article class="module-card" id="m1">
+              <div class="module-head">
+                <span class="module-idx">01</span>
+                <h2>AI 时代下，什么才是最重要的？</h2>
+              </div>
+              <p class="module-summary">AI 把“做出来”的成本打到接近零以后，稀缺的不再是实现本身，而是<strong>判断力、验收标准，以及接进真实业务的系统闭环</strong>。</p>
+              <div class="takeaway-list">
+                <div class="takeaway">
+                  <h3>判断“什么值得做”和“什么算好”（Taste）</h3>
+                  <p>代码和原型变便宜以后，产品工作的轻重倒过来了——实现不再贵，贵的是挑选（Curation）和取舍。Taste 不是视觉上的“好看”，而是在“什么都能做出来”的时候，依然能从真实生活和业务现场里看清：目标是什么、为谁做、哪些该砍掉。</p>
+                </div>
+                <div class="takeaway">
+                  <h3>把“好”翻译成具体的评测标准（Eval）</h3>
+                  <p>技术过剩时，能把模糊的“好用”写成可验收的 Rubric 和测试集，才决定产品上限。建第一批评测集最有效的方法，是把 Agent 当成一个真实岗位上的人来对标——像 Manus 用“招一个本科实习生会交给他什么活”攒出最早的 400 道题；在 B 端做排障和经营诊断，也是直接拿真实工单和售前会话做盲测与回归，先审金标再判模型。</p>
+                </div>
+                <div class="takeaway">
+                  <h3>接进专有业务的系统闭环，而不是单点 Prompt</h3>
+                  <p>就像美国 7-Eleven 抄不来日本模式，缺的不是三明治菜单，而是高密度出店、多频次配送和货架周转绑成的经营系统。单点 Prompt 和外壳界面很容易被抄走，真正抄不走的是模型与专有数据、业务流程、一线工作台和错例回流绑在一起的系统。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- MODULE 02 -->
+            <article class="module-card" id="m2">
+              <div class="module-head">
+                <span class="module-idx">02</span>
+                <h2>AI 产品与传统互联网产品，核心差异到底在哪？</h2>
+              </div>
+              <p class="module-summary">先说底层结论：<strong>本质没有变，变的是底层的三个假设。</strong></p>
+              <div class="takeaway-list">
+                <div class="takeaway">
+                  <h3>不变的内核：依然是发现问题、定义问题、解决问题</h3>
+                  <p>Manus 联合创始人张涛在北大的分享里，讲过一个很有意思的例子：早年收到过一份写着“安卓产品经理”的简历，他很震惊——难道换成 iOS 就不会做产品了吗？放在 AI 时代同理，产品经理一辈子都在做同一件事：在技术进步与真实世界的需求之间搭那座桥（Bridge）。技术不会自动变成业务的效率，商业上也不会因为挂了 AI 的名号就可以不算成本账。看懂业务流程、算清投入产出、理解一线人怎么干活，依然是做产品的地基。</p>
+                </div>
+                <div class="takeaway">
+                  <h3>变化一 · 能力边界：从“相对静态”变成“每隔几个月就向外扩一圈”</h3>
+                  <p>传统互联网时代，底层技术相对稳定，产品经理的功夫花在围绕当下能力把流程做深、做细。AI 时代，底层模型一直在快速迭代。不能只给今天模型的短板打补丁，而要持续贴近前沿边界，面向 6 个月后的能力外溢留出结构弹性（<code>Less structure, more intelligence</code>），否则昨天写死的流程今天就会变成限制上限的包袱。</p>
+                </div>
+                <div class="takeaway">
+                  <h3>变化二 · 系统特性：从“确定性交付”变成“管理概率与涌现”</h3>
+                  <p>传统软件是按规则写死逻辑，需求即产出；AI 产品面对的是“过程可控、但产出带概率和涌现”的智能。产品经理的工作不再止步于写清 Spec 和验功能，而要在不确定性里定义“什么算好”，同时把这种智能包装成普通用户低门槛就能理解、敢信任的形态。</p>
+                </div>
+                <div class="takeaway">
+                  <h3>变化三 · 稀缺资源：从“实现最贵”变成“判断与取舍最贵”</h3>
+                  <p>过去研发和实现成本高，产品流程的重心是先靠长文档把风险排掉再开发；现在 AI 把做出原型和代码的成本大幅压低，“做出来”不再稀缺，稀缺的是定义方向、挑选好方案，以及用真实反馈做验证的能力。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER III: EXPERIMENTS ==================== -->
+      <section id="experiments" data-title="小实验" data-en="experiments">
+        <div class="section-head">
+          <span class="section-num">iii · experiments</span>
+          <h1 tabindex="-1">小实验</h1>
+          <p class="lead">工作之外，我也喜欢用 AI 编程工具做些小东西——有时为了提前摸清技术边界，有时纯粹因为好奇一个漂亮的交互背后怎么跑起来。</p>
+        </div>
+
+        <article class="entry">
+          <div class="entry-meta">2026.11 · Vibe Coding · MediaPipe Hands × Video</div>
+          <h2>指尖花开：用手势张合直接拨动花朵绽放</h2>
+          <p>原版 Demo 跑在本地摄像头上，通过 <strong>MediaPipe Hands</strong> 识别手部 21 个关节点，算出拇指与食指的相对张开度（0 → 1），直接去拨动开花视频的 <code>currentTime</code>——视频本身不播，手就是进度条。网页版省去了开摄像头和下载识别模型的步骤，保留了我自己最喜欢的那段牡丹绽放画面，你可以直接拖滑块体验手感：</p>
+
+          <!-- Real Peony Video Scrubbing Demo -->
+          <div class="widget bloom-widget">
+            <div class="widget-head">
+              <span class="widget-tag">可交互 Demo</span>
+              <span class="widget-title">拖动滑块或左右划过画面，控制牡丹 0 → 1 绽放</span>
+            </div>
+            <div class="peony-stage" id="peony-stage">
+              <video id="bloom-video" src="peony_scrub.mp4" muted playsinline preload="auto"></video>
+              <div class="peony-hud">
+                <span id="bloom-state">花苞微启</span>
+                <strong id="bloom-val">0.35</strong>
+              </div>
+            </div>
+            <div class="peony-controls">
+              <input id="bloom-range" type="range" min="0" max="1" step="0.005" value="0.35" aria-label="控制花朵张开程度">
+              <div class="peony-bar">
+                <button type="button" id="bloom-auto">自动绽放演示</button>
+                <span class="peony-formula"><code>video.currentTime = open × duration</code></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">持续维护 · Obsidian 知识库 × Personal Context</div>
+          <h2>个人知识库：在工具趋同的时代，沉淀自己的 Context</h2>
+          <p>我在 Obsidian 里长期沉淀三类深度思考：AI 论文与工程实践、一线团队访谈拆解，以及零售等跨界商业研究。当 AI 工具日趋同质化时，真正拉开差距的是个人独有的 <strong>Context</strong>。把这些思考、偏好与判断持续留在本地，就能在不同模型和 Agent 之间灵活切换。</p>
+        </article>
+      </section>
+
+      <!-- ==================== CHAPTER IV: JOURNEY ==================== -->
+      <section id="journey" data-title="职业脉络" data-en="journey">
+        <div class="section-head">
+          <span class="section-num">iv · journey</span>
+          <h1 tabindex="-1">职业脉络</h1>
+          <p class="lead">10 年互联网 B 端与平台产品经历：从零售门店支付系统，到全国商场 B2B 交易与结算底座，再到民宿商户经营、订后履约与 AI 应用落地。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="tl-item">
+            <div class="tl-time">2024.10 — 至今</div>
+            <div class="tl-body">
+              <h2>途家网 <small>资深产品经理 · 北京</small></h2>
+              <p>负责途家及携程民宿渠道的商户经营与订后履约，服务数十万房东、百万级房源。落地 AI 商户经营诊断、AI 舆情监控自动建单；主导押金后置到房间级的履约体系升级（在线收押率 31%→53%，入住客服引发率 1.6%→0.8%，下单转化净提升 1.35pp）与分层减佣激励（覆盖近 8,000 家门店）。</p>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-time">2022.07 — 2024.09</div>
+            <div class="tl-body">
+              <h2>万达商管 <small>资深产品经理 · 北京</small></h2>
+              <p>面向全国广场 10 万余家场内商户，主导 B2B 增值服务平台从 0 到 1 建设与商业化。搭建多业务共用交易底座、多角色激励分佣与两套业财结算流程，累计入驻合作方 1,000+ 家、覆盖 90% 广场、支撑业务线营收突破 1 亿元。</p>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-time">2021.08 — 2022.07</div>
+            <div class="tl-body">
+              <h2>京东 · 京喜 <small>产品经理 · 北京</small></h2>
+              <p>负责京喜 B2B 商家增长及渠道数字化。搭建外勤 CRM 与商户分层排线工具，为联合仓批发商打造采购-库存-销售一体化进销存，上线后相关业务 GMV 提升 10%。</p>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-time">2018.04 — 2021.08</div>
+            <div class="tl-body">
+              <h2>多点生活 <small>产品经理 · 北京</small></h2>
+              <p>负责零售 SaaS 平台支付系统，覆盖 POS、自助购与 App。统一多渠道订单、退款与财务台账口径，落地统一错误码与故障一键切流；设计“不找零存余额”并接入持牌金融机构 API。</p>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-time">2015.04 — 2018.04</div>
+            <div class="tl-body">
+              <h2>央广银河 <small>产品经理 · 北京</small></h2>
+              <p>负责互联网电视客户端与后台媒资运营系统，支持运营人员在多个终端编排和发布内容。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="edu-card">
+          <span class="edu-tag">教育背景</span>
+          <p><strong>东北电力大学</strong> · 计算机技术 硕士（2012.09 — 2015.04）</p>
+          <p><strong>燕京理工学院</strong> · 电子信息工程 学士（2008.09 — 2012.07）</p>
+          <p class="edu-note">英语可作为工作语言 · 联系方式见简历正文</p>
+        </div>
+      </section>
+
+      <nav class="reader-foot" aria-label="章节切换">
+        <a href="#" class="foot-back">← 返回封面</a>
+        <a href="#principles" id="next-chapter" class="foot-next">继续阅读 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
