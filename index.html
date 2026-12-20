@@ -259,7 +259,7 @@
               <div class="project-header">
                 <span class="project-idx">04</span>
                 <div>
-                  <div class="entry-meta">万达商管 · 0→1 商业化 × 交易与业财底座</div>
+                  <div class="entry-meta">万达商管 · 0→1 商业化 × 交易与业财结算</div>
                   <h2>B2B 增值服务平台</h2>
                 </div>
               </div>
@@ -389,24 +389,27 @@
           <h2>指尖花开：用手势张合直接拨动花朵绽放</h2>
           <p>原版 Demo 跑在本地摄像头上，通过 <strong>MediaPipe Hands</strong> 识别手部 21 个关节点，算出拇指与食指的相对张开度（0 → 1），直接去拨动开花视频的 <code>currentTime</code>——视频本身不播，手就是进度条。网页版省去了开摄像头和下载识别模型的步骤，保留了我自己最喜欢的那段牡丹绽放画面，你可以直接拖滑块体验手感：</p>
 
-          <!-- Real Peony Video Scrubbing Demo -->
+          <!-- Real Peony 36-Frame Retina Square Canvas Scrubber -->
           <div class="widget bloom-widget">
             <div class="widget-head">
               <span class="widget-tag">可交互 Demo</span>
               <span class="widget-title">拖动滑块或左右划过画面，控制牡丹 0 → 1 绽放</span>
             </div>
-            <div class="peony-stage" id="peony-stage">
-              <video id="bloom-video" src="peony_scrub.mp4" muted playsinline preload="auto"></video>
-              <div class="peony-hud">
-                <span id="bloom-state">花苞微启</span>
-                <strong id="bloom-val">0.35</strong>
+            <div class="peony-layout">
+              <div class="peony-stage" id="peony-stage">
+                <canvas id="bloom-canvas" width="420" height="420" data-sprite="peony_sprite.jpg?v=3" aria-label="牡丹绽放交互画面"></canvas>
+                <div class="peony-hud">
+                  <span id="bloom-state">正在绽放</span>
+                  <strong id="bloom-val">0.35</strong>
+                </div>
               </div>
-            </div>
-            <div class="peony-controls">
-              <input id="bloom-range" type="range" min="0" max="1" step="0.005" value="0.35" aria-label="控制花朵张开程度">
-              <div class="peony-bar">
-                <button type="button" id="bloom-auto">自动绽放演示</button>
-                <span class="peony-formula"><code>video.currentTime = open × duration</code></span>
+              <div class="peony-controls">
+                <label class="peony-label" for="bloom-range">张开程度（0 = 花苞，1 = 盛开）</label>
+                <input id="bloom-range" type="range" min="0" max="1" step="0.002" value="0.35" aria-label="控制花朵张开程度">
+                <div class="peony-bar">
+                  <button type="button" id="bloom-auto">自动绽放演示</button>
+                </div>
+                <p class="peony-formula"><code>frame = smooth(open) × totalFrames</code><br>支持直接拖动滑块，或在左侧花朵上左右滑动。</p>
               </div>
             </div>
           </div>
@@ -416,6 +419,63 @@
           <div class="entry-meta">持续维护 · Obsidian 知识库 × Personal Context</div>
           <h2>个人知识库：在工具趋同的时代，沉淀自己的 Context</h2>
           <p>我在 Obsidian 里长期沉淀三类深度思考：AI 论文与工程实践、一线团队访谈拆解，以及零售等跨界商业研究。当 AI 工具日趋同质化时，真正拉开差距的是个人独有的 <strong>Context</strong>。把这些思考、偏好与判断持续留在本地，就能在不同模型和 Agent 之间灵活切换。</p>
+
+          <!-- Personal Knowledge & Context Architecture Diagram -->
+          <div class="kb-diagram" aria-label="个人知识库与 Personal Context 结构示意图">
+            <svg viewBox="0 0 700 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+              <!-- Column 1: Inputs -->
+              <rect x="8" y="16" width="184" height="218" rx="12" fill="#fffdf8" stroke="#1021c2" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="24" y="42" fill="#1021c2" font-size="11.5" font-weight="600" letter-spacing="0.06em">01 · 持续输入</text>
+              <rect x="22" y="56" width="156" height="34" rx="8" fill="#f3f5fc" stroke="#1021c2" stroke-opacity="0.2"/>
+              <text x="34" y="77" fill="#171c28" font-size="12.5" font-weight="500">AI 论文与工程实践</text>
+              <rect x="22" y="98" width="156" height="34" rx="8" fill="#f3f5fc" stroke="#1021c2" stroke-opacity="0.2"/>
+              <text x="34" y="119" fill="#171c28" font-size="12.5" font-weight="500">一线团队访谈拆解</text>
+              <rect x="22" y="140" width="156" height="34" rx="8" fill="#f3f5fc" stroke="#1021c2" stroke-opacity="0.2"/>
+              <text x="34" y="161" fill="#171c28" font-size="12.5" font-weight="500">零售与跨界商业研究</text>
+              <rect x="22" y="182" width="156" height="34" rx="8" fill="#f3f5fc" stroke="#1021c2" stroke-opacity="0.2"/>
+              <text x="34" y="203" fill="#171c28" font-size="12.5" font-weight="500">业务复盘与周期记录</text>
+
+              <!-- Arrow 1 -> 2 -->
+              <path d="M196 125 L234 125" stroke="#1021c2" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M227 119 L235 125 L227 131" stroke="#1021c2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Column 2: Obsidian Vault (Core) -->
+              <rect x="240" y="16" width="220" height="218" rx="14" fill="#1021c2" fill-opacity="0.06" stroke="#1021c2" stroke-width="1.8"/>
+              <text x="258" y="42" fill="#1021c2" font-size="11.5" font-weight="700" letter-spacing="0.06em">02 · OBSIDIAN 本地沉淀</text>
+
+              <rect x="256" y="56" width="188" height="46" rx="9" fill="#fffdf8" stroke="#1021c2" stroke-opacity="0.28"/>
+              <text x="268" y="75" fill="#1021c2" font-size="12" font-weight="600">深度学习时间线</text>
+              <text x="268" y="92" fill="#555e70" font-size="11">按时间与主题建立长期索引</text>
+
+              <rect x="256" y="110" width="188" height="52" rx="9" fill="#fffdf8" stroke="#1021c2" stroke-opacity="0.28"/>
+              <text x="268" y="129" fill="#1021c2" font-size="12" font-weight="600">费曼拆解与关联</text>
+              <text x="268" y="147" fill="#555e70" font-size="11">讲了什么 → 学到什么 → 怎么用</text>
+
+              <rect x="256" y="170" width="188" height="48" rx="9" fill="#1021c2"/>
+              <text x="268" y="190" fill="#fffdf8" font-size="12" font-weight="600">Personal Context</text>
+              <text x="268" y="207" fill="#dbe3ff" font-size="10.5">核心判断 · Taste · 表达风格</text>
+
+              <!-- Arrow 2 -> 3 -->
+              <path d="M464 125 L502 125" stroke="#1021c2" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M495 119 L503 125 L495 131" stroke="#1021c2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Column 3: Any Agent -->
+              <rect x="508" y="16" width="184" height="218" rx="12" fill="#fffdf8" stroke="#1021c2" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="524" y="42" fill="#1021c2" font-size="11.5" font-weight="600" letter-spacing="0.06em">03 · 灵活切换接入</text>
+
+              <rect x="522" y="60" width="156" height="42" rx="9" fill="#f3f5fc" stroke="#1021c2" stroke-opacity="0.22"/>
+              <text x="534" y="80" fill="#171c28" font-size="12.5" font-weight="600">Cursor / Codex</text>
+              <text x="534" y="95" fill="#6b7280" font-size="10.5">写原型 · 跑评测 · 查数</text>
+
+              <rect x="522" y="112" width="156" height="42" rx="9" fill="#f3f5fc" stroke="#1021c2" stroke-opacity="0.22"/>
+              <text x="534" y="132" fill="#171c28" font-size="12.5" font-weight="600">Claude / GPT</text>
+              <text x="534" y="147" fill="#6b7280" font-size="10.5">方案推演 · 写作 · 复盘</text>
+
+              <rect x="522" y="164" width="156" height="48" rx="9" fill="#faf6ec" stroke="#1021c2" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+              <text x="534" y="185" fill="#1021c2" font-size="12.5" font-weight="600">未来任意新 Agent</text>
+              <text x="534" y="201" fill="#555e70" font-size="10.5">直接挂载本地 Context</text>
+            </svg>
+          </div>
         </article>
       </section>
 
@@ -424,7 +484,7 @@
         <div class="section-head">
           <span class="section-num">iv · journey</span>
           <h1 tabindex="-1">职业脉络</h1>
-          <p class="lead">10 年互联网 B 端与平台产品经历：从零售门店支付系统，到全国商场 B2B 交易与结算底座，再到民宿商户经营、订后履约与 AI 应用落地。</p>
+          <p class="lead">10 年互联网 B 端与平台产品经历：从零售门店支付系统，到商管 B2B 交易与结算平台，再到民宿商户经营、订后履约与 AI 应用落地。</p>
         </div>
 
         <div class="timeline">
@@ -440,7 +500,7 @@
             <div class="tl-time">2022.07 — 2024.09</div>
             <div class="tl-body">
               <h2>万达商管 <small>资深产品经理 · 北京</small></h2>
-              <p>面向全国广场 10 万余家场内商户，主导 B2B 增值服务平台从 0 到 1 建设与商业化。搭建多业务共用交易底座、多角色激励分佣与两套业财结算流程，累计入驻合作方 1,000+ 家、覆盖 90% 广场、支撑业务线营收突破 1 亿元。</p>
+              <p>面向全国广场 10 万余家场内商户，主导 B2B 增值服务平台从 0 到 1 建设与商业化。搭建多业务共用的交易流程、多角色激励分佣与两套业财结算体系，累计入驻合作方 1,000+ 家、覆盖 90% 广场、支撑业务线营收突破 1 亿元。</p>
             </div>
           </article>
 

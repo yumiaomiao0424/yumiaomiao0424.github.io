@@ -365,66 +365,99 @@
     });
   }
 
-  // ==================== WIDGET 3: REAL PEONY VIDEO SCRUBBER ====================
-  const bloomVideo = $('#bloom-video');
+  // ==================== WIDGET 3: 48-FRAME PEONY CANVAS SCRUBBER (60FPS ZERO-STUTTER) ====================
+  const bloomCanvas = $('#bloom-canvas');
   const bloomRange = $('#bloom-range');
   const bloomVal = $('#bloom-val');
   const bloomState = $('#bloom-state');
   const bloomAuto = $('#bloom-auto');
   const peonyStage = $('#peony-stage');
 
-  let autoRaf = null;
+  const COLS = 6, ROWS = 6, TOTAL_FRAMES = COLS * ROWS;
+  const FRAME_W = 420, FRAME_H = 420;
+  let spriteImg = null;
+  let spriteLoaded = false;
+
+  let targetOpen = 0.35;
+  let smoothOpen = 0.35;
+  let lastDrawnFrame = -1;
+  let renderLoopId = null;
+  let autoMode = false;
   let autoDir = 1;
-  let currentOpen = 0.35;
-  let pendingSeekTime = null;
-  let videoBlobReady = false;
+  let lastTickTs = 0;
 
-  // Load MP4 into an in-memory Blob URL so currentTime seeking works 100% smoothly
-  // even on servers without HTTP Range support (like local python http.server) or data URIs.
-  async function ensureVideoBlob() {
-    if (!bloomVideo || videoBlobReady) return;
-    videoBlobReady = true;
-    const rawSrc = bloomVideo.getAttribute('src');
-    if (!rawSrc || rawSrc.startsWith('blob:')) return;
-    try {
-      const resp = await fetch(rawSrc);
-      const blob = await resp.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      bloomVideo.src = blobUrl;
-      bloomVideo.load();
-    } catch (_) {
-      // Fallback to original src if fetch fails under file://
-    }
+  function drawFrame(openVal) {
+    if (!bloomCanvas || !spriteLoaded) return;
+    const clamped = Math.max(0, Math.min(1, openVal));
+    const frameIdx = Math.round(clamped * (TOTAL_FRAMES - 1));
+    if (frameIdx === lastDrawnFrame) return;
+    lastDrawnFrame = frameIdx;
+
+    const col = frameIdx % COLS;
+    const row = Math.floor(frameIdx / COLS);
+    const ctx = bloomCanvas.getContext('2d');
+    ctx.drawImage(
+      spriteImg,
+      col * FRAME_W, row * FRAME_H, FRAME_W, FRAME_H,
+      0, 0, bloomCanvas.width, bloomCanvas.height
+    );
   }
 
-  function applyVideoSeek(target) {
-    if (!bloomVideo || !bloomVideo.duration || Number.isNaN(bloomVideo.duration)) return;
-    if (bloomVideo.seeking) {
-      pendingSeekTime = target;
-      return;
-    }
-    pendingSeekTime = null;
-    bloomVideo.currentTime = target;
-  }
-
-  function setBloom(open) {
-    currentOpen = Math.max(0, Math.min(1, open));
-    if (bloomRange) bloomRange.value = currentOpen.toFixed(3);
-    if (bloomVal) bloomVal.textContent = currentOpen.toFixed(2);
+  function updateHud(val) {
+    if (bloomVal) bloomVal.textContent = val.toFixed(2);
     if (bloomState) {
-      bloomState.textContent = currentOpen < 0.15 ? '花苞收拢' : (currentOpen > 0.85 ? '牡丹盛开' : '正在绽放');
+      bloomState.textContent = val < 0.15 ? '花苞收拢' : (val > 0.85 ? '牡丹盛开' : '正在绽放');
     }
-    if (bloomVideo && bloomVideo.duration && !Number.isNaN(bloomVideo.duration)) {
-      const target = currentOpen * Math.max(0, bloomVideo.duration - 0.04);
-      applyVideoSeek(target);
+  }
+
+  function tickBloom(ts) {
+    if (!lastTickTs) lastTickTs = ts;
+    const dt = Math.min(0.05, (ts - lastTickTs) / 1000);
+    lastTickTs = ts;
+
+    if (autoMode) {
+      targetOpen += autoDir * dt * 0.28;
+      if (targetOpen >= 1) { targetOpen = 1; autoDir = -1; }
+      if (targetOpen <= 0) { targetOpen = 0; autoDir = 1; }
+      if (bloomRange) bloomRange.value = targetOpen.toFixed(3);
     }
+
+    // Smooth exponential interpolation so dragging anywhere (including 0.00 left edge) is 100% buttery
+    const diff = targetOpen - smoothOpen;
+    if (Math.abs(diff) > 0.001) {
+      smoothOpen += diff * 0.28;
+    } else {
+      smoothOpen = targetOpen;
+    }
+
+    drawFrame(smoothOpen);
+    updateHud(smoothOpen);
+
+    if (autoMode || Math.abs(targetOpen - smoothOpen) > 0.001) {
+      renderLoopId = requestAnimationFrame(tickBloom);
+    } else {
+      renderLoopId = null;
+      lastTickTs = 0;
+    }
+  }
+
+  function ensureRenderLoop() {
+    if (!renderLoopId) {
+      lastTickTs = 0;
+      renderLoopId = requestAnimationFrame(tickBloom);
+    }
+  }
+
+  function setBloomTarget(open) {
+    targetOpen = Math.max(0, Math.min(1, open));
+    smoothOpen = targetOpen;
+    if (bloomRange) bloomRange.value = targetOpen.toFixed(3);
+    drawFrame(smoothOpen);
+    updateHud(smoothOpen);
   }
 
   function stopAuto() {
-    if (autoRaf) {
-      cancelAnimationFrame(autoRaf);
-      autoRaf = null;
-    }
+    autoMode = false;
     if (bloomAuto) {
       bloomAuto.classList.remove('playing');
       bloomAuto.textContent = '自动绽放演示';
@@ -432,47 +465,35 @@
   }
 
   function startAuto() {
-    if (!bloomAuto) return;
-    bloomAuto.classList.add('playing');
-    bloomAuto.textContent = '暂停演示';
-    let lastTs = performance.now();
-    function tick(ts) {
-      const dt = (ts - lastTs) / 1000;
-      lastTs = ts;
-      let next = currentOpen + autoDir * dt * 0.28;
-      if (next >= 1) { next = 1; autoDir = -1; }
-      if (next <= 0) { next = 0; autoDir = 1; }
-      setBloom(next);
-      autoRaf = requestAnimationFrame(tick);
+    autoMode = true;
+    if (bloomAuto) {
+      bloomAuto.classList.add('playing');
+      bloomAuto.textContent = '暂停演示';
     }
-    autoRaf = requestAnimationFrame(tick);
+    ensureRenderLoop();
   }
 
-  if (bloomVideo) {
-    ensureVideoBlob();
-    bloomVideo.addEventListener('loadedmetadata', () => setBloom(currentOpen));
-    bloomVideo.addEventListener('loadeddata', () => setBloom(currentOpen));
-    bloomVideo.addEventListener('seeked', () => {
-      if (pendingSeekTime !== null) {
-        const nextTarget = pendingSeekTime;
-        pendingSeekTime = null;
-        if (Math.abs(bloomVideo.currentTime - nextTarget) > 0.01) {
-          bloomVideo.currentTime = nextTarget;
-        }
-      }
-    });
+  if (bloomCanvas) {
+    spriteImg = new Image();
+    spriteImg.onload = () => {
+      spriteLoaded = true;
+      lastDrawnFrame = -1;
+      drawFrame(smoothOpen);
+      updateHud(smoothOpen);
+    };
+    spriteImg.src = bloomCanvas.dataset.sprite || 'peony_sprite.jpg';
   }
 
   if (bloomRange) {
     bloomRange.addEventListener('input', (e) => {
       stopAuto();
-      setBloom(Number(e.target.value));
+      setBloomTarget(Number(e.target.value));
     });
   }
 
   if (bloomAuto) {
     bloomAuto.addEventListener('click', () => {
-      if (autoRaf) stopAuto();
+      if (autoMode) stopAuto();
       else startAuto();
     });
   }
@@ -481,8 +502,7 @@
     let dragging = false;
     const scrubByPointer = (clientX) => {
       const r = peonyStage.getBoundingClientRect();
-      const ratio = (clientX - r.left) / r.width;
-      setBloom(ratio);
+      setBloomTarget((clientX - r.left) / r.width);
     };
     peonyStage.addEventListener('pointerdown', (e) => {
       dragging = true;
