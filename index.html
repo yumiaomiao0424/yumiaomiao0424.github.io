@@ -113,22 +113,70 @@
                 </ul>
               </div>
 
-              <!-- Interactive Demo 1 -->
-              <div class="widget">
-                <div class="widget-head">
-                  <span class="widget-tag">逻辑演示</span>
-                  <span class="widget-title">模型只识别需求，展示前由系统实时核对门店缺口</span>
+              <!-- Interactive Demo 1: Live 3-Step Pipeline + Streaming Token IM Card -->
+              <div class="widget im-sim-widget">
+                <div class="widget-head im-sim-head">
+                  <div class="im-sim-title-group">
+                    <span class="widget-tag">产品形态 Demo</span>
+                    <span class="widget-title">IM 售前聊天 → 9B 识别 → 顶部流式经营建议</span>
+                  </div>
+                  <button type="button" class="im-replay-btn" id="im-replay">↻ 重新播放</button>
                 </div>
-                <blockquote class="widget-quote">房客售前咨询：“我们一家人想住一周，连住价格能优惠点吗？”</blockquote>
+
                 <div class="widget-controls" role="group" aria-label="切换门店周租套餐状态" data-widget="im-demo">
-                  <button type="button" aria-pressed="true" data-state="0">门店尚未配置</button>
-                  <button type="button" aria-pressed="false" data-state="1">部分房源已配</button>
-                  <button type="button" aria-pressed="false" data-state="2">全部房源已配</button>
+                  <button type="button" aria-pressed="true" data-state="0">门店尚未配置（4 套缺口）</button>
+                  <button type="button" aria-pressed="false" data-state="1">部分已配（2 套缺口）</button>
+                  <button type="button" aria-pressed="false" data-state="2">全部已配（不打扰）</button>
                 </div>
-                <div class="widget-output" id="im-output" aria-live="polite">
-                  <div class="out-row"><span class="out-k">模型判断</span><span class="out-v">L1 长住咨询 → L2 租期/长住价格</span></div>
-                  <div class="out-row"><span class="out-k">实时查库</span><span class="out-v">该门店在架 4 套房源，0 套已配置周租套餐</span></div>
-                  <div class="out-row highlight"><span class="out-k">最终动作</span><span class="out-v">在 IM 消息列表顶部出卡，引导房东一次批量配置 4 套房源。</span></div>
+
+                <div class="im-pipeline">
+                  <div class="im-step" id="im-s1">
+                    <div class="im-step-k"><i class="im-pulse-dot"></i>01 售前聊天</div>
+                    <div class="im-step-v" id="im-s1-v">等待扫描…</div>
+                  </div>
+                  <div class="im-step" id="im-s2">
+                    <div class="im-step-k"><i class="im-pulse-dot"></i>02 本地 9B 抽取</div>
+                    <div class="im-step-v" id="im-s2-v">—</div>
+                  </div>
+                  <div class="im-step" id="im-s3">
+                    <div class="im-step-k"><i class="im-pulse-dot"></i>03 实时查库</div>
+                    <div class="im-step-v" id="im-s3-v">—</div>
+                  </div>
+                </div>
+
+                <div class="im-phone" aria-live="polite">
+                  <div class="im-topbar">
+                    <span class="im-app-title">房东消息列表</span>
+                    <span class="im-status-pill" id="im-status-pill">待机</span>
+                  </div>
+
+                  <div class="im-banner-wrap" id="im-banner-wrap">
+                    <div class="im-ai-card" id="im-ai-card">
+                      <div class="im-ai-head">
+                        <span class="im-ai-spark"><i class="im-orb"></i><span id="im-spark-label">AI 正在生成经营建议…</span></span>
+                        <span class="im-token-stat" id="im-token-stat">0 tokens</span>
+                      </div>
+                      <p class="im-ai-stream" id="im-ai-stream"></p>
+                      <div class="im-ai-foot" id="im-ai-actions">
+                        <span class="im-ai-cta-pill" id="im-ai-cta">去批量配置（4 套）→</span>
+                        <span class="im-ai-sub">顶部轻量提示 · 支持折叠</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="im-ai-empty" id="im-ai-empty" hidden>
+                    ✓ 实时核对门店 4 套房源均已配置周租套餐 — 意图照常落表沉淀，顶部不展示卡片，避免打扰房东。
+                  </div>
+
+                  <div class="im-list">
+                    <div class="im-row" id="im-msg-row-1">
+                      <div class="im-avatar">客</div>
+                      <div class="im-row-body">
+                        <div class="im-row-top"><strong>海景两居 · 售前咨询</strong><span>刚刚</span></div>
+                        <p>“我们一家人想住一周，连住价格能优惠点吗？”</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -241,15 +289,16 @@
         <div class="section-head">
           <span class="section-num">ii · notes</span>
           <h1 tabindex="-1">学习与思考</h1>
-          <p class="lead">平时习惯在 Obsidian 里持续看一线团队的实战分享和访谈。这里挑了 3 篇最近对我启发最大的笔记，记录它们怎么影响我做产品。</p>
+          <p class="lead">平时在播客和视频里看到好的一线分享，我习惯整理进 Obsidian——借着记录的过程用费曼学习法过一遍：他讲了什么、我能学到什么、怎么落回自己的工作。这里挑了 4 篇最近对我启发最大的笔记。</p>
         </div>
 
         <div class="chapter-grid">
           <aside class="side-toc" aria-label="学习与思考目录">
-            <span class="toc-label">3 篇笔记</span>
+            <span class="toc-label">4 篇笔记</span>
             <a href="#n1" class="toc-link active" data-target="n1"><em>01</em> Manus 从 0 到 1</a>
             <a href="#n2" class="toc-link" data-target="n2"><em>02</em> Go Direct 与分发</a>
             <a href="#n3" class="toc-link" data-target="n3"><em>03</em> Taste 与 AI 协作</a>
+            <a href="#n4" class="toc-link" data-target="n4"><em>04</em> Anthropic 为什么快</a>
           </aside>
 
           <div class="chapter-body">
@@ -305,6 +354,23 @@
                 <li><strong>Context（上下文）与 Assets（真实素材）</strong>：交代清楚用在哪、给谁看、什么语气，并放入真实素材——素材越真实，模型越没空间瞎编成套路模板。</li>
               </ul>
               <p class="result-bar"><strong>我的思考：</strong>“AI 味”本质上不是模型审美差，而是人自己还没想清楚“要什么、不要什么”。这四样输入不只用来做设计，写需求、调 Agent 提示词，甚至打磨这页个人主页，本质都是同一件事：先把自己的判断力说具体，再交给 AI 执行。</p>
+            </article>
+
+            <!-- NOTE 04: CAT WU -->
+            <article class="module-card" id="n4">
+              <div class="module-head">
+                <span class="module-idx">04</span>
+                <div>
+                  <div class="entry-meta">Cat Wu（Claude Code / Cowork 产品负责人）× Lenny 访谈</div>
+                  <h2>Anthropic 产品团队为什么快：缩短 Idea-to-User 与轻机制协作</h2>
+                </div>
+              </div>
+              <ul class="key-points note-points">
+                <li><strong>盯住 Idea-to-User，而不是长期路线图</strong>：AI 原生功能的周期从半年缩到一周甚至一天，与其把大量精力耗在对齐多季度路线图，不如用「Research Preview（研究预览）」降低承诺成本，尽快把早期想法送到真实用户手里拿反馈。</li>
+                <li><strong>把目标和边界写清，减少卡在 PM 这里的阻塞</strong>：大模型太通用反而会让“为谁做”变模糊。用一页纸写清目标、亮眼用例和团队愿意牺牲什么（例如“让企业开发者安全地做到零弹窗”），再配上常开的跨部门发布频道，大家不用事事等 PM 拍板就能往前推进。</li>
+                <li><strong>代码便宜之后，值钱的是决定写什么、以及常识与情商</strong>：研发和 PM 的边界正在变薄，真正稀缺的是从海量需求里做取舍的品味，以及跨团队推进时的常识和沟通判断；每次模型升级后，也要及时清理旧补丁。</li>
+              </ul>
+              <p class="result-bar"><strong>我的思考：</strong>B 端产品虽然不能像 C 端工具那样直接把半成品推给客户，但 Cat Wu 这套“轻文档对齐底线 + 先做小范围原型/预览拿真实反馈”的节奏非常受用——把验证周期压短，比在长文档里反复推演几周更有价值。</p>
             </article>
           </div>
         </div>

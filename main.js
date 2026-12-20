@@ -172,43 +172,155 @@
     history.scrollRestoration = 'manual';
   }
 
-  // ==================== WIDGET 1: IM DEMO ====================
+  // ==================== WIDGET 1: LIVE 3-STEP PIPELINE + STREAMING IM CARD ====================
   const imStates = [
     {
-      model: 'L1 长住咨询 → L2 租期/长住价格',
-      db: '该门店在架 4 套房源，0 套已配置周租套餐',
-      action: '在 IM 消息列表顶部出卡，引导房东一次批量配置 4 套房源。',
-      cls: 'highlight'
+      dbText: '4 套在架 / 0 套已配',
+      bar: '发现 4 套配置缺口',
+      text: '近 7 天有房客咨询连住一周优惠，门店当前 4 套在架房源尚未配置周租套餐，建议一次批量补齐以承接长住订单。',
+      cta: '去批量配置（4 套）→',
+      showCard: true
     },
     {
-      model: 'L1 长住咨询 → L2 租期/长住价格',
-      db: '该门店在架 4 套房源，2 套已配，2 套未配',
-      action: '仅列出尚未配置的 2 套房源，已配好的不再重复提醒。',
-      cls: 'highlight'
+      dbText: '4 套在架 / 2 套未配',
+      bar: '仅列出未配房源',
+      text: '近 7 天有房客咨询连住一周优惠，已自动过滤 2 套已配房源，剩余 2 套在架房源待补齐周租套餐。',
+      cta: '仅配置剩余 2 套 →',
+      showCard: true
     },
     {
-      model: 'L1 长住咨询 → L2 租期/长住价格（意图照常落表沉淀）',
-      db: '该门店在架 4 套房源，全部已配置周租套餐',
-      action: '不展示任何提醒卡片，避免过时建议打扰房东。',
-      cls: 'highlight'
+      dbText: '4 套在架 / 全部已配',
+      bar: '无缺口 · 隐藏卡片',
+      text: '',
+      cta: '',
+      showCard: false
     }
   ];
 
   const imControls = $('[data-widget="im-demo"]');
-  const imOutput = $('#im-output');
-  if (imControls && imOutput) {
+  const imReplay = $('#im-replay');
+  const imBannerWrap = $('#im-banner-wrap');
+  const imCard = $('#im-ai-card');
+  const imEmpty = $('#im-ai-empty');
+  const imPill = $('#im-status-pill');
+  const imSparkLabel = $('#im-spark-label');
+  const imTokenStat = $('#im-token-stat');
+  const imStream = $('#im-ai-stream');
+  const imActions = $('#im-ai-actions');
+  const imCta = $('#im-ai-cta');
+  const imMsgRow = $('#im-msg-row-1');
+  const imS1 = $('#im-s1'), imS2 = $('#im-s2'), imS3 = $('#im-s3');
+  const imS1V = $('#im-s1-v'), imS2V = $('#im-s2-v'), imS3V = $('#im-s3-v');
+
+  let imCurrentIdx = 0;
+  let imTimers = [];
+  let imStreamTimer = null;
+  let imHasPlayed = false;
+
+  function clearImTimers() {
+    imTimers.forEach((t) => clearTimeout(t));
+    imTimers = [];
+    if (imStreamTimer) {
+      clearInterval(imStreamTimer);
+      imStreamTimer = null;
+    }
+  }
+
+  function runImDemo(idx) {
+    if (!imBannerWrap) return;
+    clearImTimers();
+    imCurrentIdx = idx;
+    imHasPlayed = true;
+    const s = imStates[idx];
+
+    [imS1, imS2, imS3].forEach((el) => { if (el) el.className = 'im-step'; });
+    if (imS1V) imS1V.textContent = '等待扫描…';
+    if (imS2V) imS2V.textContent = '—';
+    if (imS3V) imS3V.textContent = '—';
+    if (imMsgRow) imMsgRow.classList.remove('highlight-msg');
+    imBannerWrap.classList.remove('open');
+    if (imCard) imCard.classList.remove('generating');
+    if (imActions) imActions.classList.remove('ready');
+    if (imEmpty) imEmpty.hidden = true;
+    if (imStream) {
+      imStream.textContent = '';
+      imStream.classList.remove('streaming');
+    }
+    if (imPill) imPill.textContent = '正在分析售前会话…';
+
+    imTimers.push(setTimeout(() => {
+      if (imS1) imS1.className = 'im-step active';
+      if (imS1V) imS1V.textContent = '命中长住咨询消息';
+      if (imMsgRow) imMsgRow.classList.add('highlight-msg');
+    }, 120));
+
+    imTimers.push(setTimeout(() => {
+      if (imS1) imS1.className = 'im-step done';
+      if (imS2) imS2.className = 'im-step active';
+      if (imS2V) imS2V.innerHTML = '<span class="im-tag-chip">L1 长住</span><span class="im-tag-chip">L2 周租价</span>';
+    }, 540));
+
+    imTimers.push(setTimeout(() => {
+      if (imS2) imS2.className = 'im-step done';
+      if (imS3) imS3.className = 'im-step active';
+      if (imS3V) imS3V.textContent = s.dbText;
+    }, 980));
+
+    imTimers.push(setTimeout(() => {
+      if (imS3) imS3.className = 'im-step done';
+      if (imPill) imPill.textContent = s.bar;
+
+      if (!s.showCard) {
+        if (imEmpty) imEmpty.hidden = false;
+        return;
+      }
+
+      imBannerWrap.classList.add('open');
+      if (imCard) imCard.classList.add('generating');
+      if (imSparkLabel) imSparkLabel.textContent = 'AI 正在生成经营建议…';
+      if (imCta) imCta.textContent = s.cta;
+      if (imStream) imStream.classList.add('streaming');
+
+      let pos = 0;
+      const full = s.text;
+      imStreamTimer = setInterval(() => {
+        pos += 1;
+        if (imStream) imStream.textContent = full.slice(0, pos);
+        if (imTokenStat) imTokenStat.textContent = Math.ceil(pos * 0.8) + ' tokens';
+        if (pos >= full.length) {
+          clearInterval(imStreamTimer);
+          imStreamTimer = null;
+          if (imStream) imStream.classList.remove('streaming');
+          if (imCard) imCard.classList.remove('generating');
+          if (imSparkLabel) imSparkLabel.textContent = 'AI 经营建议 · 已生成';
+          if (imActions) imActions.classList.add('ready');
+        }
+      }, 28);
+    }, 1380));
+  }
+
+  if (imControls) {
     const btns = $$('button', imControls);
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const s = imStates[Number(btn.dataset.state)];
         btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        imOutput.innerHTML = `
-          <div class="out-row"><span class="out-k">模型判断</span><span class="out-v">${s.model}</span></div>
-          <div class="out-row"><span class="out-k">实时查库</span><span class="out-v">${s.db}</span></div>
-          <div class="out-row ${s.cls}"><span class="out-k">最终动作</span><span class="out-v">${s.action}</span></div>
-        `;
+        runImDemo(Number(btn.dataset.state));
       });
     });
+  }
+
+  if (imReplay) {
+    imReplay.addEventListener('click', () => runImDemo(imCurrentIdx));
+  }
+
+  // Trigger IM demo automatically when entering #projects
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#projects' || location.hash === '#p1') {
+      runImDemo(imCurrentIdx);
+    }
+  });
+  if (location.hash === '#projects' || location.hash === '#p1') {
+    requestAnimationFrame(() => runImDemo(0));
   }
 
   // ==================== WIDGET 2: AGENT GUARDRAIL ====================

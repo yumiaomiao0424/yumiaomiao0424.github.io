@@ -777,6 +777,332 @@ html, body {
   font-weight: 600;
 }
 
+/* ==================== MINI IM LIST SIMULATOR (PROJECT 01) ==================== */
+.im-sim-head {
+  justify-content: space-between;
+}
+
+.im-sim-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.im-replay-btn {
+  appearance: none;
+  border: 1px solid rgba(16, 33, 194, 0.28);
+  background: var(--paper-card);
+  color: var(--cobalt);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.im-replay-btn:hover {
+  background: rgba(16, 33, 194, 0.08);
+}
+
+.im-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.im-step {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--paper-card);
+  border: 1px solid rgba(16, 33, 194, 0.12);
+  opacity: 0.45;
+  transition: all 0.26s ease;
+}
+
+.im-step.active {
+  opacity: 1;
+  border-color: var(--cobalt);
+  background: rgba(16, 33, 194, 0.055);
+  box-shadow: 0 0 0 2px rgba(16, 33, 194, 0.08);
+}
+
+.im-step.done {
+  opacity: 1;
+  border-color: rgba(16, 33, 194, 0.32);
+}
+
+.im-step-k {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cobalt);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.im-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  display: none;
+}
+
+.im-step.active .im-pulse-dot {
+  display: inline-block;
+  animation: im-pulse 0.85s infinite;
+}
+
+@keyframes im-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.55); opacity: 0.4; }
+}
+
+.im-step-v {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.45;
+  min-height: 18px;
+}
+
+.im-tag-chip {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(16, 33, 194, 0.1);
+  color: var(--cobalt);
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+.im-phone {
+  background: var(--paper-card);
+  border: 1.5px solid rgba(16, 33, 194, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.im-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f3f5fc;
+  border-bottom: 1px solid rgba(16, 33, 194, 0.1);
+}
+
+.im-app-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.im-status-pill {
+  font-size: 11.5px;
+  color: var(--cobalt);
+}
+
+.im-banner-wrap {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.34s ease, opacity 0.28s ease;
+}
+
+.im-banner-wrap.open {
+  max-height: 220px;
+  opacity: 1;
+}
+
+.im-ai-card {
+  margin: 12px 12px 4px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f3f6ff 0%, #f9f7ff 100%);
+  border: 1.5px solid rgba(16, 33, 194, 0.26);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.im-ai-card.generating {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 16px rgba(16, 33, 194, 0.14);
+}
+
+.im-ai-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.im-ai-spark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.im-orb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 7px rgba(16, 33, 194, 0.6);
+}
+
+.im-ai-card.generating .im-orb {
+  animation: im-pulse 0.7s infinite;
+}
+
+.im-token-stat {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.im-ai-stream {
+  margin: 0 !important;
+  font-size: 13.8px !important;
+  line-height: 1.68 !important;
+  color: var(--ink) !important;
+  min-height: 46px;
+}
+
+.im-ai-stream.streaming::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: var(--cobalt);
+  vertical-align: -2px;
+  margin-left: 3px;
+  border-radius: 1px;
+  animation: blink-caret 0.65s steps(2) infinite;
+}
+
+@keyframes blink-caret {
+  50% { opacity: 0; }
+}
+
+.im-ai-foot {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.im-ai-foot.ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.im-ai-cta-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cobalt);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.im-ai-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.im-ai-empty {
+  margin: 10px 12px 2px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px dashed rgba(16, 33, 194, 0.26);
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.im-list {
+  padding: 8px 12px 10px;
+}
+
+.im-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 8px;
+  border-radius: 9px;
+  transition: background 0.28s ease;
+}
+
+.im-row.highlight-msg {
+  background: rgba(16, 33, 194, 0.065);
+}
+
+.im-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--cobalt);
+  color: #fffdf7;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.im-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.im-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.im-row-top strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.im-row-top span {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.im-row-body p {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--ink-muted) !important;
+}
+
+@media (max-width: 600px) {
+  .im-pipeline {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== PEONY REAL VIDEO DEMO ==================== */
 .peony-stage {
   position: relative;
