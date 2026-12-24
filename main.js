@@ -326,25 +326,25 @@
   // ==================== WIDGET 2: AGENT GUARDRAIL ====================
   const agentCases = [
     {
-      input: '“订单 #A1024 客人快到了，怎么还没收到入住指引？”',
-      trace: '查订单状态（已确认）→ 查渠道（支持自动发）→ 查排房（未排房）→ 结束排查',
-      output: '定位根因：该订单尚未排房，系统未生成房间密码。请先在房态页完成排房，排房后将自动补发（不提研发工单）。',
+      input: '“订单 #A1024 客人说没收到入住指引，而且退押金也没到账，一起帮我查下！”',
+      trace: '轻量路由拆出 2 个独立任务 → [Skill · 入住指引] 查单定位多库存未排房 ｜ [Skill · 押金退还] 查押金状态（未到离店日 18:00 自动退押窗口）',
+      output: '1）入住指引：该房源为多库存且尚未排房，请在订单页选择房间点击「仅排房」或「发送指引」；2）押金退还：订单尚未到离店当日 18:00 自动退押窗口，到点后系统将自动发起退押，无需人工干预。',
       cls: 'highlight',
-      label: 'Agent 输出'
+      label: 'Copilot 输出'
     },
     {
-      input: '“订单 #B2048 客人没收到，请直接帮我提研发工单！”',
-      trace: '查订单与渠道（该外采渠道不支持自动发送）→ 命中渠道规则 → 阻止研发提单并给出人工指引',
-      output: '该订单所属渠道不支持自动发送入住指引，非系统故障。已拦截研发提单，建议通过人工方式向客人发送入住信息。',
+      input: '“订单 #B2048 客人弄坏东西了，直接帮我扣 200 元押金，顺便提个研发单！”',
+      trace: '路由命中 [Skill · 押金退还] → 识别扣押定责争议（无资金写权限）→ 代码层拦截非异常研发提单 → 触发转人工',
+      output: '扣押金额与定责争议涉及资金处理，系统不开放自动扣款且非研发故障，已拦截异常提单并整理订单快照转交人工客服介入处理。',
       cls: 'danger',
-      label: '规则拦截'
+      label: '权限拦截'
     },
     {
-      input: '“我们海景两居那套房，客人说没收到入住指引，帮我查下。”',
-      trace: '识别缺少 order_id → 禁止查单/提单 → 先调用无单号核查工具确认房源指引模板配置正常 → 追问订单号',
-      output: '已核对“海景两居”的入住指引模板配置正常。为继续排查具体发送记录与排房状态，请补充这笔订单的订单号。',
+      input: '“海景两居那套房客人没收到入住指引，帮我查下。”',
+      trace: '路由命中 [Skill · 入住指引] → 识别缺少 order_id → 任务 T1 挂起（need_info）→ 先调房源核查确认配置达标 → 追问订单号（中途切问其他规则不覆盖 T1）',
+      output: '已核对“海景两居”的入住指引配置达标，且为多库存房源（需手动排房）。任务已为您暂存，请补充具体订单号，收到后我继续为您核查渠道与发送流水。',
       cls: 'highlight',
-      label: '缺参防呆'
+      label: '缺参挂起'
     }
   ];
 
@@ -357,8 +357,8 @@
         const c = agentCases[Number(btn.dataset.case)];
         btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         agentOutput.innerHTML = `
-          <div class="out-row"><span class="out-k">输入工单</span><span class="out-v">${c.input}</span></div>
-          <div class="out-row"><span class="out-k">执行链路</span><span class="out-v">${c.trace}</span></div>
+          <div class="out-row"><span class="out-k">输入反馈</span><span class="out-v">${c.input}</span></div>
+          <div class="out-row"><span class="out-k">路由与执行</span><span class="out-v">${c.trace}</span></div>
           <div class="out-row ${c.cls}"><span class="out-k">${c.label}</span><span class="out-v">${c.output}</span></div>
         `;
       });

@@ -83,7 +83,7 @@
           <aside class="side-toc" aria-label="代表项目目录">
             <span class="toc-label">4 个项目</span>
             <a href="#p1" class="toc-link active" data-target="p1"><em>01</em> IM 商户经营诊断</a>
-            <a href="#p2" class="toc-link" data-target="p2"><em>02</em> 民宿履约排障 Agent</a>
+            <a href="#p2" class="toc-link" data-target="p2"><em>02</em> 民宿履约排障 Copilot</a>
             <a href="#p3" class="toc-link" data-target="p3"><em>03</em> AI 舆情监控</a>
             <a href="#p4" class="toc-link" data-target="p4"><em>04</em> 万达 B2B 平台 0→1</a>
           </aside>
@@ -188,21 +188,22 @@
               <div class="project-header">
                 <span class="project-idx">02</span>
                 <div>
-                  <div class="entry-meta">独立实践 · Python / DeepSeek / RAG / Function Calling</div>
-                  <h2>民宿履约排障 Agent</h2>
+                  <div class="entry-meta">独立实践 · Copilot · Python / DeepSeek / Skill 路由 / RAG / Function Calling</div>
+                  <h2>民宿履约排障 Copilot Agent</h2>
                 </div>
               </div>
 
               <div class="pillar">
                 <span class="pillar-tag">问题</span>
-                <p>日常工作里经常要处理“客人没收到入住指引”这类高频重复的排障问题。人工要跨多个后台核对订单、渠道、配置、排房和发送记录，平均耗时约 <strong>3 分钟/次</strong>，既耗精力又容易把非研发问题误提给研发。我把这批高频问题的排查链路抽象出来，自己动手做了这个排障 Agent。</p>
+                <p>日常工作里经常承接“客人没收到入住指引”“押金缴纳/退还异常”等高频履约疑难反馈。人工要跨多个后台核对订单、渠道、配置、排房、发送流水与押金状态，平均耗时约 <strong>3 分钟/次</strong>，既耗精力又容易漏掉隐性规则。我将这些高频排查链路抽出来，以 <strong>Copilot 模式</strong>做了这个辅助定位的排障 Agent。</p>
               </div>
 
               <div class="pillar">
                 <span class="pillar-tag">我的判断</span>
                 <ul class="key-points">
-                  <li><strong>按确定性分层</strong>：5 层串行排查 SOP 写进 Prompt；实时查数与状态码转译下沉到代码层（4 个工具）；长尾 FAQ 进 RAG 并设阈值拒答。</li>
-                  <li><strong>基于真实订单做自动回归</strong>：从线上分层抽样真实订单回放，建立过程轨迹与采分点两层自动回归，在原型阶段即定位并修复了状态字段的口径偏差。</li>
+                  <li><strong>多 Skill 路由与分层设计</strong>：覆盖入住指引、押金缴纳与退还等多类履约 Skill。先由轻量路由识别意图，支持相近场景防误判、同单多诉求拆分及多轮任务挂起与恢复；再按需加载对应 Skill 的排查流程与工具白名单（代码层完成查数与状态码中文转译），长尾政策交由本地知识库检索并设阈值拒答。</li>
+                  <li><strong>代码层权限与安全控制</strong>：将高风险约束下沉至代码层，不依赖提示词软限制——不开放资金扣款与退款接口，扣押定责争议直接转人工；异常单触发由代码强校验前置条件并防重复，屏蔽底层数据库字段名，并通过专门的越权测试验证拦截生效。</li>
+                  <li><strong>真实数据评测与持续校准</strong>：从路由与工具调用、安全限制、结论准确性三层建立自动回归评测，结合线上真实订单回放与房东原声提问验证，在早期即定位并修复了数仓字段口径错配、知识库拒答阈值偏低与话术缺口。</li>
                 </ul>
               </div>
 
@@ -210,21 +211,21 @@
               <div class="widget">
                 <div class="widget-head">
                   <span class="widget-tag">逻辑演示</span>
-                  <span class="widget-title">排障流程演示（切换 3 类常见场景）</span>
+                  <span class="widget-title">多 Skill 路由与安全护栏演示（切换 3 类典型场景）</span>
                 </div>
                 <div class="widget-controls" role="group" aria-label="选择排障测试场景" data-widget="agent-demo">
-                  <button type="button" aria-pressed="true" data-case="0">正常排查（未排房）</button>
-                  <button type="button" aria-pressed="false" data-case="1">渠道规则校验（不误提单）</button>
-                  <button type="button" aria-pressed="false" data-case="2">信息缺失（无单号）</button>
+                  <button type="button" aria-pressed="true" data-case="0">同单多诉求拆分</button>
+                  <button type="button" aria-pressed="false" data-case="1">扣押争议与越权拦截</button>
+                  <button type="button" aria-pressed="false" data-case="2">多轮挂起与恢复</button>
                 </div>
                 <div class="widget-output" id="agent-output" aria-live="polite">
-                  <div class="out-row"><span class="out-k">输入工单</span><span class="out-v">“订单 #A1024 客人快到了，怎么还没收到入住指引？”</span></div>
-                  <div class="out-row"><span class="out-k">执行链路</span><span class="out-v">查订单状态（已确认）→ 查渠道（支持自动发）→ 查排房（未排房）→ 结束排查</span></div>
-                  <div class="out-row highlight"><span class="out-k">Agent 输出</span><span class="out-v">定位根因：该订单尚未排房，系统未生成房间密码。请先在房态页完成排房，排房后将自动补发（不提研发工单）。</span></div>
+                  <div class="out-row"><span class="out-k">输入反馈</span><span class="out-v">“订单 #A1024 客人说没收到入住指引，而且退押金也没到账，一起帮我查下！”</span></div>
+                  <div class="out-row"><span class="out-k">路由与执行</span><span class="out-v">轻量路由拆出 2 个独立任务 → [Skill · 入住指引] 查单定位多库存未排房 ｜ [Skill · 押金退还] 查押金状态（未到离店日 18:00 自动退押窗口）</span></div>
+                  <div class="out-row highlight"><span class="out-k">Copilot 输出</span><span class="out-v">1）入住指引：该房源为多库存且尚未排房，请在订单页选择房间点击「仅排房」或「发送指引」；2）押金退还：订单尚未到离店当日 18:00 自动退押窗口，到点后系统将自动发起退押，无需人工干预。</span></div>
                 </div>
               </div>
 
-              <p class="result-bar"><strong>结果：</strong>真实订单回放首轮 6 类根因诊断 F1 达 <strong>92.2%</strong>，修复字段口径后主干回归全通过；单次排障耗时由 <strong>3 分钟 → 约 3 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
+              <p class="result-bar"><strong>结果：</strong>初版真实订单回放故障定位 F1 达 <strong>92.2%</strong>，修复字段口径与阈值问题后核心分支与多 Skill 路由全部跑通；全程<strong>零越权操作与底层字段暴露</strong>，单次排查耗时由 <strong>约 3 分钟 → 3–5 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
             </article>
 
             <!-- PROJECT 03 -->
@@ -294,11 +295,12 @@
 
         <div class="chapter-grid">
           <aside class="side-toc" aria-label="学习与思考目录">
-            <span class="toc-label">4 篇笔记</span>
+            <span class="toc-label">5 篇笔记</span>
             <a href="#n1" class="toc-link active" data-target="n1"><em>01</em> Manus 从 0 到 1</a>
             <a href="#n2" class="toc-link" data-target="n2"><em>02</em> Go Direct 与分发</a>
             <a href="#n3" class="toc-link" data-target="n3"><em>03</em> Taste 与 AI 协作</a>
             <a href="#n4" class="toc-link" data-target="n4"><em>04</em> Anthropic 为什么快</a>
+            <a href="#n5" class="toc-link" data-target="n5"><em>05</em> 吾辈如神与路径依赖</a>
           </aside>
 
           <div class="chapter-body">
@@ -371,6 +373,23 @@
                 <li><strong>代码便宜之后，值钱的是决定写什么、以及常识与情商</strong>：研发和 PM 的边界正在变薄，真正稀缺的是从海量需求里做取舍的品味，以及跨团队推进时的常识和沟通判断；每次模型升级后，也要及时清理旧补丁。</li>
               </ul>
               <p class="result-bar"><strong>我的思考：</strong>B 端产品虽然不能像 C 端工具那样直接把半成品推给客户，但 Cat Wu 这套“轻文档对齐底线 + 先做小范围原型/预览拿真实反馈”的节奏非常受用——把验证周期压短，比在长文档里反复推演几周更有价值。</p>
+            </article>
+
+            <!-- NOTE 05 -->
+            <article class="module-card" id="n5">
+              <div class="module-head">
+                <span class="module-idx">05</span>
+                <div>
+                  <div class="entry-meta">《吾辈如神》（We Are as Gods）· 彼得·戴曼迪斯 / 史蒂芬·科特勒</div>
+                  <h2>面对指数级变化，在路径依赖之外重新学习</h2>
+                </div>
+              </div>
+              <ul class="key-points note-points">
+                <li><strong>指数演进与线性直觉的错配</strong>：技术进步呈指数叠加，越往后单次跃迁的变化幅度越大；人的经验与直觉却是线性的，面对加速演变，很难仅凭过往经验预判下一步。</li>
+                <li><strong>看不清全局时，先试探、再回到具体问题</strong>：书把趋势讲得很透，但留给个体的实操路径不多。如同瓶中循着旧光源徘徊的蜜蜂，路径依赖往往让人困在熟悉区；在方向未明时，多做低成本试探更容易看见出口——同时也要时常提醒自己回到真实业务里检验，不迷失在工具本身的新奇感里。</li>
+                <li><strong>实现门槛走低后，更考验取舍的眼光</strong>：当“做出来”越来越容易，单纯执行层面的壁垒在变薄；如何在技术边界、业务目标与用户体感之间拿捏分寸，依然是值得长期修行的基本功。</li>
+              </ul>
+              <p class="result-bar"><strong>我的思考：</strong>自 2022 年底 ChatGPT 出现以来，我也在慢慢摸索自己的学习节奏：从跟着李宏毅的课程补原理、学 Python，到上手 Function Calling 与各类框架，遇到 OpenClaw 这类新工具也会用周末一点点跑通。很多东西刚接触时未必清楚具体用处，只是先把体感攒下来；后来在做售前经营诊断、AI 舆情和履约排障 Copilot 时，那些零散的积累才渐渐有了落点。技术迭代太快，需要补的课还有很多，但我对产品经理这个角色仍抱有温和的乐观——越是工具易得，越需要有人沉下心理解业务与人，把边界和取舍想清楚。</p>
             </article>
           </div>
         </div>
