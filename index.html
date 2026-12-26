@@ -9,7 +9,9 @@
   <title>于颖 · 个人说明书</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231021c2'/%3E%3Cpath d='M16 7l6 9H10l6-9z' fill='%23faf6ec'/%3E%3Cpath d='M16 16v9M11 25h10' stroke='%23faf6ec' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preload" href="cover-lamp.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <!-- ==================== COVER: COBALT RISOGRAPH LAMP ==================== -->
@@ -23,8 +25,9 @@
 
     <div class="cover-stage">
       <div class="cover-left">
-        <p class="hello">你好，我是于颖 <span lang="en">Ying Yu</span></p>
-        <p class="tagline">10 年互联网 B 端与平台产品经理。做过支付、B2B 商业化和交易履约，现在在途家专注把 AI 落地到真实的商户经营与履约链路里。</p>
+        <h1 class="cover-name">于颖 <span lang="en">Ying Yu</span></h1>
+        <p class="cover-role">资深产品经理 · B 端 AI 应用落地</p>
+        <p class="tagline">10 年互联网 B 端与平台产品经验。做过支付、B2B 商业化和交易履约，现在在途家专注把 AI 落地到真实的商户经营与履约链路里。</p>
 
         <nav class="lamp-menu" aria-label="个人说明书目录">
           <a href="#projects" data-index="0">
@@ -97,6 +100,13 @@
                   <div class="entry-meta">途家 · 项目总 Owner · B 端商户经营 × 本地小模型</div>
                   <h2>AI 商户经营诊断</h2>
                 </div>
+              </div>
+
+              <div class="kpi-strip" aria-label="核心成果数据">
+                <div class="kpi-item"><span class="kpi-val">94.8%</span><span class="kpi-label">新时间窗盲测三级标签匹配率</span></div>
+                <div class="kpi-item"><span class="kpi-val">+54%</span><span class="kpi-label">周租套餐配置率相对提升</span></div>
+                <div class="kpi-item"><span class="kpi-val">+15pp</span><span class="kpi-label">设施信息完善率提升</span></div>
+                <div class="kpi-item"><span class="kpi-val">35–40%</span><span class="kpi-label">上游正则粗召回节省算力</span></div>
               </div>
 
               <div class="pillar">
@@ -193,6 +203,13 @@
                 </div>
               </div>
 
+              <div class="kpi-strip" aria-label="核心成果数据">
+                <div class="kpi-item"><span class="kpi-val">3 分钟 → 3–5 秒</span><span class="kpi-label">单次跨后台排障耗时压缩</span></div>
+                <div class="kpi-item"><span class="kpi-val">92.2%</span><span class="kpi-label">初版真实订单故障定位 F1</span></div>
+                <div class="kpi-item"><span class="kpi-val">0 越权</span><span class="kpi-label">代码层权限拦截与字段屏蔽</span></div>
+                <div class="kpi-item"><span class="kpi-val">~0.01 元</span><span class="kpi-label">单次排障模型成本</span></div>
+              </div>
+
               <div class="pillar">
                 <span class="pillar-tag">问题</span>
                 <p>日常工作里经常承接“客人没收到入住指引”“押金缴纳/退还异常”等高频履约疑难反馈。人工要跨多个后台核对订单、渠道、配置、排房、发送流水与押金状态，平均耗时约 <strong>3 分钟/次</strong>，既耗精力又容易漏掉隐性规则。我将这些高频排查链路抽出来，以 <strong>Copilot 模式</strong>做了这个辅助定位的排障 Agent。</p>
@@ -238,6 +255,12 @@
                 </div>
               </div>
 
+              <div class="kpi-strip kpi-strip-3" aria-label="核心成果数据">
+                <div class="kpi-item"><span class="kpi-val">97.35%</span><span class="kpi-label">独立样本推送判断 F1</span></div>
+                <div class="kpi-item"><span class="kpi-val">-18%</span><span class="kpi-label">高危客诉端到端处置时长</span></div>
+                <div class="kpi-item"><span class="kpi-val">90%+</span><span class="kpi-label">规则初筛过滤社媒噪音</span></div>
+              </div>
+
               <div class="pillar">
                 <span class="pillar-tag">问题</span>
                 <p>社媒舆情噪声大、语境复杂，同一条内容常同时涉及多个平台或非入住相关吐槽；仅依赖关键词或情绪打分容易产生大量误报，同时遗漏真实高危客诉。</p>
@@ -263,6 +286,13 @@
                   <div class="entry-meta">万达商管 · 0→1 商业化 × 交易与业财结算</div>
                   <h2>B2B 增值服务平台</h2>
                 </div>
+              </div>
+
+              <div class="kpi-strip" aria-label="核心成果数据">
+                <div class="kpi-item"><span class="kpi-val">1 亿+</span><span class="kpi-label">支撑增值业务线营收突破</span></div>
+                <div class="kpi-item"><span class="kpi-val">90%</span><span class="kpi-label">全国万达广场业务覆盖</span></div>
+                <div class="kpi-item"><span class="kpi-val">1,000+</span><span class="kpi-label">累计入驻合作方</span></div>
+                <div class="kpi-item"><span class="kpi-val">+30%</span><span class="kpi-label">商机提报后撮合转化率提升</span></div>
               </div>
 
               <div class="pillar">
