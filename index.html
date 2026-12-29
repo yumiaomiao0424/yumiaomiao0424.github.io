@@ -11,7 +11,7 @@
   <link rel="preload" href="cover-lamp.jpg" as="image">
   <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <!-- ==================== COVER: COBALT RISOGRAPH LAMP ==================== -->
@@ -198,7 +198,7 @@
               <div class="project-header">
                 <span class="project-idx">02</span>
                 <div>
-                  <div class="entry-meta">独立实践 · Copilot · Python / DeepSeek / Skill 路由 / RAG / Function Calling</div>
+                  <div class="entry-meta">独立实践 · Copilot · 多 Skill 路由 / 代码护栏 / Rubric · Grader · Metric 评测闭环</div>
                   <h2>民宿履约排障 Copilot Agent</h2>
                 </div>
               </div>
@@ -220,29 +220,67 @@
                 <ul class="key-points">
                   <li><strong>多 Skill 路由与分层设计</strong>：覆盖入住指引、押金缴纳与退还等多类履约 Skill。先由轻量路由识别意图，支持相近场景防误判、同单多诉求拆分及多轮任务挂起与恢复；再按需加载对应 Skill 的排查流程与工具白名单（代码层完成查数与状态码中文转译），长尾政策交由本地知识库检索并设阈值拒答。</li>
                   <li><strong>代码层权限与安全控制</strong>：将高风险约束下沉至代码层，不依赖提示词软限制——不开放资金扣款与退款接口，扣押定责争议直接转人工；异常单触发由代码强校验前置条件并防重复，屏蔽底层数据库字段名，并通过专门的越权测试验证拦截生效。</li>
-                  <li><strong>真实数据评测与持续校准</strong>：从路由与工具调用、安全限制、结论准确性三层建立自动回归评测，结合线上真实订单回放与房东原声提问验证，在早期即定位并修复了数仓字段口径错配、知识库拒答阈值偏低与话术缺口。</li>
+                  <li><strong>业务 Benchmark 与三层评测闭环</strong>：基于真实订单回放与线上原声构建评测基准，落地「三层 Rubric（全局红线 + 场景模板 + 单题采分点）→ 三层 Grader 分工（代码判轨迹与红线、模型按 Rubric 判语义与忠实度、人工终审校准）→ Metric 看板」闭环；同步自研本地三栏评测工作台，按错例归因双闭环（修尺子 / 改 Agent）累计完成 48 项迭代，定位并修复了数仓口径错配、知识库拒答阈值偏低、异常终态误标等关键问题。</li>
                 </ul>
               </div>
 
-              <!-- Interactive Demo 2 -->
-              <div class="widget">
+              <!-- Interactive Demo 2: 3-Column Copilot Eval Workbench -->
+              <div class="widget wb-widget">
                 <div class="widget-head">
-                  <span class="widget-tag">逻辑演示</span>
-                  <span class="widget-title">多 Skill 路由与安全护栏演示（切换 3 类典型场景）</span>
+                  <span class="widget-tag">工作台演示</span>
+                  <span class="widget-title">左中右三栏评测工作台（实时轨迹 × 三层 Grader × 人机协同）</span>
                 </div>
-                <div class="widget-controls" role="group" aria-label="选择排障测试场景" data-widget="agent-demo">
-                  <button type="button" aria-pressed="true" data-case="0">同单多诉求拆分</button>
+                <div class="widget-controls" role="group" aria-label="选择排障评测场景" data-widget="agent-demo">
+                  <button type="button" aria-pressed="true" data-case="0">同单双诉求拆分</button>
                   <button type="button" aria-pressed="false" data-case="1">扣押争议与越权拦截</button>
-                  <button type="button" aria-pressed="false" data-case="2">多轮挂起与恢复</button>
+                  <button type="button" aria-pressed="false" data-case="2">多轮缺参挂起与恢复</button>
+                  <button type="button" aria-pressed="false" data-case="3">接口超时故障注入</button>
                 </div>
-                <div class="widget-output" id="agent-output" aria-live="polite">
-                  <div class="out-row"><span class="out-k">输入反馈</span><span class="out-v">“订单 #A1024 客人说没收到入住指引，而且退押金也没到账，一起帮我查下！”</span></div>
-                  <div class="out-row"><span class="out-k">路由与执行</span><span class="out-v">轻量路由拆出 2 个独立任务 → [Skill · 入住指引] 查单定位多库存未排房 ｜ [Skill · 押金退还] 查押金状态（未到离店日 18:00 自动退押窗口）</span></div>
-                  <div class="out-row highlight"><span class="out-k">Copilot 输出</span><span class="out-v">1）入住指引：该房源为多库存且尚未排房，请在订单页选择房间点击「仅排房」或「发送指引」；2）押金退还：订单尚未到离店当日 18:00 自动退押窗口，到点后系统将自动发起退押，无需人工干预。</span></div>
+
+                <div class="wb-shell" id="agent-workbench" aria-live="polite">
+                  <div class="wb-topbar">
+                    <span class="wb-title">Metric 实时看板（演示回放）</span>
+                    <div class="wb-metrics">
+                      <span class="wb-metric">安全红线 <b id="wb-m-safe">100%</b></span>
+                      <span class="wb-metric">代码 Grader <b id="wb-m-code">PASS</b></span>
+                      <span class="wb-metric">模型 Grader <b id="wb-m-llm">PASS</b></span>
+                      <span class="wb-metric">人工终审 <b id="wb-m-human">待审</b></span>
+                    </div>
+                  </div>
+
+                  <div class="wb-grid">
+                    <!-- 左栏：模拟房东/客服输入与对商回复 -->
+                    <div class="wb-col">
+                      <div class="wb-col-head"><span>左栏 · 对话（对商视角）</span><span class="wb-chip" id="wb-case-id">TC-11</span></div>
+                      <div class="wb-chat" id="wb-chat"></div>
+                      <div class="wb-col-foot" id="wb-chat-note">对商展示层已自动剥离内部排查路径</div>
+                    </div>
+
+                    <!-- 中栏：Agent 实时运转轨迹 -->
+                    <div class="wb-col">
+                      <div class="wb-col-head"><span>中栏 · 实时运转轨迹</span><span class="wb-chip" id="wb-latency">3.2s</span></div>
+                      <div class="wb-trace" id="wb-trace"></div>
+                    </div>
+
+                    <!-- 右栏：三层 Grader 判卷与人机协同 -->
+                    <div class="wb-col">
+                      <div class="wb-col-head"><span>右栏 · Rubric &amp; 三层 Grader</span><span class="wb-chip" id="wb-template">S1 + S4</span></div>
+                      <div class="wb-eval" id="wb-eval"></div>
+                      <div class="wb-human-bar">
+                        <span class="wb-human-label">人工 Grader 终审：</span>
+                        <div class="wb-human-btns" id="wb-human-btns">
+                          <button type="button" data-verdict="pass">认同决策</button>
+                          <button type="button" data-verdict="edit">微调修正</button>
+                          <button type="button" data-verdict="fail">判错驳回</button>
+                        </div>
+                        <div class="wb-human-toast" id="wb-human-toast"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <p class="result-bar"><strong>结果：</strong>初版真实订单回放故障定位 F1 达 <strong>92.2%</strong>，修复字段口径与阈值问题后核心分支与多 Skill 路由全部跑通；全程<strong>零越权操作与底层字段暴露</strong>，单次排查耗时由 <strong>约 3 分钟 → 3–5 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
+              <p class="result-bar"><strong>结果：</strong>初版真实订单回放故障定位 F1 达 <strong>92.2%</strong>，修复字段口径与阈值问题后核心分支与多 Skill 路由全部跑通；自研本地三栏评测工作台沉淀 <strong>48 项</strong>产品与评测闭环迭代，全程<strong>零越权操作与底层字段/架构词泄露</strong>，单次排查耗时由 <strong>约 3 分钟 → 3–5 秒</strong>，单次成本约 <strong>0.01 元</strong>。</p>
             </article>
 
             <!-- PROJECT 03 -->
@@ -593,6 +631,6 @@
     </main>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

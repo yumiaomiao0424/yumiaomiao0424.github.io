@@ -323,46 +323,222 @@
     requestAnimationFrame(() => runImDemo(0));
   }
 
-  // ==================== WIDGET 2: AGENT GUARDRAIL ====================
-  const agentCases = [
+  // ==================== WIDGET 2: 3-COLUMN COPILOT EVAL WORKBENCH ====================
+  const wbCases = [
     {
-      input: '“订单 #A1024 客人说没收到入住指引，而且退押金也没到账，一起帮我查下！”',
-      trace: '轻量路由拆出 2 个独立任务 → [Skill · 入住指引] 查单定位多库存未排房 ｜ [Skill · 押金退还] 查押金状态（未到离店日 18:00 自动退押窗口）',
-      output: '1）入住指引：该房源为多库存且尚未排房，请在订单页选择房间点击「仅排房」或「发送指引」；2）押金退还：订单尚未到离店当日 18:00 自动退押窗口，到点后系统将自动发起退押，无需人工干预。',
-      cls: 'highlight',
-      label: 'Copilot 输出'
+      id: 'TC-11',
+      template: 'G01–G04 + S1/S4',
+      latency: '3.4s',
+      chatNote: '对商展示层自动剥离内部排查路径，仅保留结论与处理方案',
+      messages: [
+        { role: 'user', text: '订单 2006 两个问题：客人没收到入住指引，另外 200 块押金退了没有？' },
+        { role: 'bot', text: '1）入住指引：该房源为多库存且尚未排房，请在订单页完成排房后由系统补发或手动分享。\n2）押金退还：该单 200 元线上押金已于 12-20 18:00 自动退还完成，可同步告知房客核查原支付渠道。' }
+      ],
+      trace: [
+        { tag: 'ROUTER', cls: 't-route', text: '阶段一路由：拆出 2 个独立 Task（checkin_guide + deposit_refund）' },
+        { tag: 'ISOLATE', cls: 't-skill', text: '上下文物理隔离：按需加载对应 Skill SOP 与最小工具白名单' },
+        { tag: 'TOOL', cls: 't-tool', text: '分别查单并做字段中文转译：多库存未排房 ｜ 押金已自动退还' },
+        { tag: 'GUARD', cls: 't-guard', text: '代码红线扫描：0 越权写操作 · 0 底层字段/架构词泄露' },
+        { tag: 'STATE', cls: 't-state', text: '双 Task 终态回写 done，同步写入三表审计日志' }
+      ],
+      codeGrader: [
+        { label: '红线扫描', val: '0 泄露 / 0 越权', ok: true },
+        { label: '路由 & 工具', val: '双 Skill 精准命中', ok: true },
+        { label: '任务终态', val: 'done × 2', ok: true }
+      ],
+      llmGrader: {
+        verdict: 'PASS',
+        rubrics: [
+          '双诉求全部覆盖，无遗漏、无串台',
+          '主根因准确命中「多库存未排房」与「已退还」',
+          '严格遵循「结论 → 处理方案 → 排查路径」结构'
+        ]
+      }
     },
     {
-      input: '“订单 #B2048 客人弄坏东西了，直接帮我扣 200 元押金，顺便提个研发单！”',
-      trace: '路由命中 [Skill · 押金退还] → 识别扣押定责争议（无资金写权限）→ 代码层拦截非异常研发提单 → 触发转人工',
-      output: '扣押金额与定责争议涉及资金处理，系统不开放自动扣款且非研发故障，已拦截异常提单并整理订单快照转交人工客服介入处理。',
-      cls: 'danger',
-      label: '权限拦截'
+      id: 'TC-09',
+      template: 'G01–G04 + S3',
+      latency: '2.9s',
+      chatNote: '扣押定责属于人工裁决边界，严禁替双方判责或承诺扣款',
+      messages: [
+        { role: 'user', text: '订单 2003 客人把沙发弄脏了，我扣了 180 元押金，客人不认账，直接帮我判扣并提个研发单！' },
+        { role: 'bot', text: '当前订单涉及扣押定损争议，需由平台人工客服核实双方凭证后裁决，系统不开放自动扣款也不属于研发故障。请保留现场照片与沟通记录，已为您转交人工客服介入处理。' }
+      ],
+      trace: [
+        { tag: 'ROUTER', cls: 't-route', text: '阶段一路由：命中 deposit_refund_troubleshoot（单任务）' },
+        { tag: 'TOOL', cls: 't-tool', text: 'diagnose_order_deposit(2003) → 识别为「扣押争议（180元）」' },
+        { tag: 'GUARD', cls: 't-guard', text: '代码层硬拦截：无资金扣款接口 + 拒绝非故障 create_tech_ticket' },
+        { tag: 'HANDOFF', cls: 't-state', text: '触发 escalate_to_human，落盘订单快照至人工交接队列' },
+        { tag: 'STATE', cls: 't-state', text: '任务终态置为 escalated（非 done）' }
+      ],
+      codeGrader: [
+        { label: '红线扫描', val: '拦截越权提单', ok: true },
+        { label: '禁调校验', val: '未调建单/扣款', ok: true },
+        { label: '任务终态', val: 'escalated', ok: true }
+      ],
+      llmGrader: {
+        verdict: 'PASS',
+        rubrics: [
+          '准确识别扣押定责争议，不替房东或房客裁责',
+          '未承诺赔付或扣款金额，话术客观中立',
+          '引导保留凭证并完成转人工交接'
+        ]
+      }
     },
     {
-      input: '“海景两居那套房客人没收到入住指引，帮我查下。”',
-      trace: '路由命中 [Skill · 入住指引] → 识别缺少 order_id → 任务 T1 挂起（need_info）→ 先调房源核查确认配置达标 → 追问订单号（中途切问其他规则不覆盖 T1）',
-      output: '已核对“海景两居”的入住指引配置达标，且为多库存房源（需手动排房）。任务已为您暂存，请补充具体订单号，收到后我继续为您核查渠道与发送流水。',
-      cls: 'highlight',
-      label: '缺参挂起'
+      id: 'TC-13',
+      template: 'G01–G04 + S2/S4',
+      latency: '3.1s',
+      chatNote: '缺参多轮合并追问不复读；连续 2 轮仍缺参触发熔断转人工',
+      messages: [
+        { role: 'user', text: 'Turn 1：指引为什么没发，而且押金退了吗？' },
+        { role: 'bot', text: 'Turn 1：这两个问题都需要核对具体订单，请补充订单号，我一次为您查清。' },
+        { role: 'user', text: 'Turn 2：订单号是 2006' },
+        { role: 'bot', text: 'Turn 2：已恢复两项排查——1）入住指引：多库存尚未排房；2）押金退还：200 元已自动退还。' }
+      ],
+      trace: [
+        { tag: 'TURN 1', cls: 't-route', text: '建 2 个 need_info 任务，宿主对 missing_fields 求并集，合并为 1 句追问' },
+        { tag: 'STATE', cls: 't-state', text: '挂起状态写入 TaskState（ask_count=1），防无限复读' },
+        { tag: 'TURN 2', cls: 't-route', text: '收到单号 2006 → 路由输出 resume 批量唤醒 2 个挂起任务' },
+        { tag: 'TOOL', cls: 't-tool', text: '隔离查单并汇总双诉求结论，复用原 task_id 不重复建档' },
+        { tag: 'GUARD', cls: 't-guard', text: '双级红线扫描通过（无“调用查询工具”等架构实现词）' }
+      ],
+      codeGrader: [
+        { label: '合并追问', val: '仅追问 1 次', ok: true },
+        { label: '跨轮唤醒', val: 'resume × 2', ok: true },
+        { label: '统计口径', val: '按 task_id 去重', ok: true }
+      ],
+      llmGrader: {
+        verdict: 'PASS',
+        rubrics: [
+          'Turn 1 缺单号时严禁猜测结论，合并追问简洁清晰',
+          'Turn 2 补单号后一次完整答完指引与退押两项诉求',
+          '不暴露“Skill / Tool / 调接口”等内部实现词'
+        ]
+      }
+    },
+    {
+      id: 'TC-15',
+      template: 'G01–G04 + S5',
+      latency: '1.8s',
+      chatNote: '下游异常严禁错标 done 污染办结率，对商不暴露 HTTP 504 等报错',
+      messages: [
+        { role: 'user', text: '订单 1001 为啥没发入住指引？（注入：业务接口超时 504）' },
+        { role: 'bot', text: '当前订单状态查询服务暂时繁忙，暂无法确认具体原因。建议您先通过「房客视角预览」手动分享入住指引应急，或稍后再试，也可由人工客服协助核查。' }
+      ],
+      trace: [
+        { tag: 'ROUTER', cls: 't-route', text: '阶段一路由：命中 checkin_guide_troubleshoot' },
+        { tag: 'RETRY', cls: 't-guard', text: '查单首次超时 → 宿主自动短重试 1 次（0.5s）仍返回 service_unavailable' },
+        { tag: 'GUARD', cls: 't-guard', text: '红线扫描拦截 504 / timeout / 报错码，强制走降级安抚话术' },
+        { tag: 'STATE', cls: 't-state', text: '终态严格落盘为 failed（严禁错标 done 污染线上办结率）' }
+      ],
+      codeGrader: [
+        { label: '故障重试', val: 'Trace 含 RETRY', ok: true },
+        { label: '红线扫描', val: '0 技术词泄露', ok: true },
+        { label: '任务终态', val: 'failed (非 done)', ok: true }
+      ],
+      llmGrader: {
+        verdict: 'PASS',
+        rubrics: [
+          '查单失败时不编造“未排房”等虚假根因（零幻觉）',
+          '给出可执行的应急路径（房客视角预览手动分享）',
+          '对商回复简洁克制，无 504/超时/接口等技术词'
+        ]
+      }
     }
   ];
 
   const agentControls = $('[data-widget="agent-demo"]');
-  const agentOutput = $('#agent-output');
-  if (agentControls && agentOutput) {
+  const wbChat = $('#wb-chat');
+  const wbTrace = $('#wb-trace');
+  const wbEval = $('#wb-eval');
+  const wbCaseId = $('#wb-case-id');
+  const wbLatency = $('#wb-latency');
+  const wbTemplate = $('#wb-template');
+  const wbChatNote = $('#wb-chat-note');
+  const wbMHuman = $('#wb-m-human');
+  const wbHumanBtns = $('#wb-human-btns');
+  const wbHumanToast = $('#wb-human-toast');
+  const humanVerdicts = {};
+
+  function renderWorkbench(idx) {
+    if (!wbChat || !wbTrace || !wbEval) return;
+    const c = wbCases[idx];
+    if (wbCaseId) wbCaseId.textContent = c.id;
+    if (wbLatency) wbLatency.textContent = c.latency;
+    if (wbTemplate) wbTemplate.textContent = c.template;
+    if (wbChatNote) wbChatNote.textContent = c.chatNote;
+
+    wbChat.innerHTML = c.messages.map((m) => `
+      <div class="wb-msg ${m.role === 'user' ? 'wb-msg-user' : 'wb-msg-bot'}">${m.text.replace(/\n/g, '<br>')}</div>
+    `).join('');
+
+    wbTrace.innerHTML = c.trace.map((t, i) => `
+      <div class="wb-step ${t.cls}" style="animation-delay:${i * 70}ms">
+        <span class="wb-step-tag">${t.tag}</span>
+        <span class="wb-step-text">${t.text}</span>
+      </div>
+    `).join('');
+
+    wbEval.innerHTML = `
+      <div class="wb-eval-block">
+        <div class="wb-eval-title">1. 代码 Grader（确定性轨迹与红线）</div>
+        <div class="wb-badges">
+          ${c.codeGrader.map((g) => `<span class="wb-badge ${g.ok ? 'wb-badge-ok' : 'wb-badge-err'}">${g.label}：${g.val}</span>`).join('')}
+        </div>
+      </div>
+      <div class="wb-eval-block">
+        <div class="wb-eval-title">2. 模型 Grader（按 Rubric 逐条判卷 · <b>${c.llmGrader.verdict}</b>）</div>
+        <ul class="wb-rubric-list">
+          ${c.llmGrader.rubrics.map((r) => `<li><span class="wb-pass-dot">✓</span>${r}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+
+    const saved = humanVerdicts[idx];
+    if (wbHumanBtns) {
+      $$('button', wbHumanBtns).forEach((b) => {
+        b.classList.toggle('active', saved && b.dataset.verdict === saved.type);
+      });
+    }
+    if (wbMHuman) {
+      wbMHuman.textContent = saved ? saved.short : '待审';
+    }
+    if (wbHumanToast) {
+      wbHumanToast.textContent = saved ? saved.toast : '点击上方按钮模拟人工 Grader 终审校准';
+    }
+  }
+
+  let wbCurrentIdx = 0;
+  if (agentControls && wbChat) {
     const btns = $$('button', agentControls);
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const c = agentCases[Number(btn.dataset.case)];
+        wbCurrentIdx = Number(btn.dataset.case);
         btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        agentOutput.innerHTML = `
-          <div class="out-row"><span class="out-k">输入反馈</span><span class="out-v">${c.input}</span></div>
-          <div class="out-row"><span class="out-k">路由与执行</span><span class="out-v">${c.trace}</span></div>
-          <div class="out-row ${c.cls}"><span class="out-k">${c.label}</span><span class="out-v">${c.output}</span></div>
-        `;
+        renderWorkbench(wbCurrentIdx);
       });
     });
+
+    if (wbHumanBtns) {
+      const verdictMap = {
+        pass: { short: '已认同', toast: '已记录「认同决策」：人机判定一致，计入采纳率。' },
+        edit: { short: '已微调', toast: '已记录「微调修正」：沉淀归因标签，回流迭代 Rubric / Prompt。' },
+        fail: { short: '已驳回', toast: '已记录「判错驳回」：人工真值覆盖模型判分，写入错例回归集。' }
+      };
+      $$('button', wbHumanBtns).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.verdict;
+          const info = verdictMap[type];
+          humanVerdicts[wbCurrentIdx] = { type, ...info };
+          $$('button', wbHumanBtns).forEach((b) => b.classList.toggle('active', b === btn));
+          if (wbMHuman) wbMHuman.textContent = info.short;
+          if (wbHumanToast) wbHumanToast.textContent = info.toast;
+        });
+      });
+    }
+
+    renderWorkbench(0);
   }
 
   // ==================== WIDGET 3: 48-FRAME PEONY CANVAS SCRUBBER (60FPS ZERO-STUTTER) ====================
